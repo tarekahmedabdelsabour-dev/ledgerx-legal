@@ -5,7 +5,7 @@ description = "LedgerX Legal - law practice management: matters, hearings, deadl
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
-dependencies = ["hijri-converter>=2.3.1"]
+dependencies = ["hijridate>=2.3.0"]
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]
