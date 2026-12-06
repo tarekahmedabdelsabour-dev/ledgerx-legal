@@ -1,0 +1,4 @@
+[pre_model_sync]
+ledgerx_legal.patches.create_legal_modules
+
+[post_model_sync]
