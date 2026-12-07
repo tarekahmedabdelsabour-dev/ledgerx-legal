@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 22:24:24.107481",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "jurisdiction_name",
+  "country",
+  "column_break_1",
+  "is_default",
+  "section_break_2",
+  "weekend_mon",
+  "weekend_tue",
+  "weekend_wed",
+  "weekend_thu",
+  "column_break_2",
+  "weekend_fri",
+  "weekend_sat",
+  "weekend_sun",
+  "section_break_3",
+  "holidays",
+  "section_break_4",
+  "recess"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Jurisdiction"
+  },
+  {
+   "fieldname": "jurisdiction_name",
+   "fieldtype": "Data",
+   "label": "Jurisdiction Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_default",
+   "fieldtype": "Check",
+   "label": "Default Jurisdiction",
+   "description": "Used when a matter does not name another jurisdiction. Only one can be the default."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Weekend"
+  },
+  {
+   "fieldname": "weekend_mon",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "fieldname": "weekend_tue",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "fieldname": "weekend_wed",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "fieldname": "weekend_thu",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weekend_fri",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "fieldname": "weekend_sat",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "fieldname": "weekend_sun",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Holidays"
+  },
+  {
+   "fieldname": "holidays",
+   "fieldtype": "Table",
+   "label": "Holidays",
+   "options": "Legal Holiday",
+   "description": "Official holidays change every year. Enter them here before relying on a deadline that falls near one."
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Judicial Recess"
+  },
+  {
+   "fieldname": "recess",
+   "fieldtype": "Table",
+   "label": "Judicial Recess",
+   "options": "Legal Recess"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 22:24:24.107481",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Jurisdiction",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Rules Reviewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:jurisdiction_name",
+ "title_field": "jurisdiction_name",
+ "search_fields": "jurisdiction_name,country",
+ "icon": "fa fa-balance-scale",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

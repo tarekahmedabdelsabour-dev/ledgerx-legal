@@ -23,6 +23,24 @@ def ensure_roles():
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)
 
 
+def seed_egypt():
+	"""Idempotent: creates the Egypt jurisdiction and draft rules once; never overwrites or re-marks anything."""
+	from ledgerx_legal.api import WEEKDAY_FIELDS
+	from ledgerx_legal.seed import egypt
+
+	if not frappe.db.exists("Legal Jurisdiction", egypt.JURISDICTION["jurisdiction_name"]):
+		j = egypt.JURISDICTION
+		doc = {"doctype": "Legal Jurisdiction", "jurisdiction_name": j["jurisdiction_name"], "country": j["country"],
+		       "is_default": 0 if frappe.db.exists("Legal Jurisdiction", {"is_default": 1}) else j["is_default"]}
+		for i, f in enumerate(WEEKDAY_FIELDS):
+			doc[f] = 1 if i in j["weekend_days"] else 0
+		frappe.get_doc(doc).insert(ignore_permissions=True)
+	for r in egypt.RULES:
+		if not frappe.db.exists("Legal Deadline Rule", r["rule_name"]):
+			frappe.get_doc({"doctype": "Legal Deadline Rule", "jurisdiction": egypt.JURISDICTION["jurisdiction_name"],
+			                **egypt.RULE_DEFAULTS, **r}).insert(ignore_permissions=True)
+
+
 def _run(fn):
 	"""One failing step must never abort install/migrate: log it and continue."""
 	try:
@@ -36,10 +54,12 @@ def _run(fn):
 def after_install():
 	_run(ensure_modules)
 	_run(ensure_roles)
+	_run(seed_egypt)
 	frappe.clear_cache()
 
 
 def after_migrate():
 	_run(ensure_modules)
 	_run(ensure_roles)
+	_run(seed_egypt)
 	frappe.clear_cache()

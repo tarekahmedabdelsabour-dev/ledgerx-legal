@@ -1,0 +1,209 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 22:24:24.107481",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "rule_name",
+  "jurisdiction",
+  "description",
+  "section_break_2",
+  "days",
+  "unit",
+  "calendar",
+  "column_break_1",
+  "exclude_start",
+  "roll_forward",
+  "recess_policy",
+  "section_break_3",
+  "review_status",
+  "column_break_2",
+  "reviewed_by",
+  "reviewed_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Rule"
+  },
+  {
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "jurisdiction",
+   "fieldtype": "Link",
+   "label": "Jurisdiction",
+   "options": "Legal Jurisdiction",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Legal Source and Notes",
+   "description": "The article or law this period comes from. A lawyer must confirm it before the rule is used."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Counting"
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Int",
+   "label": "Period",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "reqd": 1,
+   "default": "days",
+   "options": "days\nmonths\nyears"
+  },
+  {
+   "fieldname": "calendar",
+   "fieldtype": "Select",
+   "label": "Calendar",
+   "reqd": 1,
+   "default": "gregorian",
+   "options": "gregorian\nhijri"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "exclude_start",
+   "fieldtype": "Check",
+   "label": "Do Not Count the Start Day",
+   "default": 1
+  },
+  {
+   "fieldname": "roll_forward",
+   "fieldtype": "Check",
+   "label": "Move to the Next Working Day",
+   "default": 1,
+   "description": "If the last day is a weekend or holiday, the deadline moves to the next working day."
+  },
+  {
+   "fieldname": "recess_policy",
+   "fieldtype": "Select",
+   "label": "Judicial Recess",
+   "default": "none",
+   "options": "none\nextend_to_end",
+   "description": "extend_to_end: a deadline that falls inside the recess moves to the day after it ends."
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "review_status",
+   "fieldtype": "Select",
+   "label": "Review Status",
+   "default": "Not reviewed",
+   "options": "Not reviewed\nReviewed",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Date",
+   "label": "Reviewed On",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 22:24:24.107481",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Deadline Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Rules Reviewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:rule_name",
+ "title_field": "rule_name",
+ "search_fields": "rule_name,jurisdiction,review_status",
+ "icon": "fa fa-hourglass-half",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

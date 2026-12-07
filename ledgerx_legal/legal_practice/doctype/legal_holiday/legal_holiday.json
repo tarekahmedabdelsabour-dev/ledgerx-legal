@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 22:24:24.107481",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "holiday_date",
+  "label",
+  "kind"
+ ],
+ "fields": [
+  {
+   "fieldname": "holiday_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "in_list_view": 1,
+   "options": "Official\nJudicial",
+   "default": "Official"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-06 22:24:24.107481",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Holiday",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

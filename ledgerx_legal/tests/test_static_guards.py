@@ -28,3 +28,12 @@ def test_package_is_a_ledgerx_app():
 	assert {"erpnext", "hrms"} <= set(h["required_apps"])
 	assert h["add_to_apps_screen"][0]["name"] == "ledgerx_legal"
 	assert "Legal Practice" in _read("modules.txt").splitlines()
+
+
+def test_only_reviewer_role_can_mark_reviewed():
+	tree = ast.parse(_read("api.py"))
+	fn = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "mark_rule_reviewed")
+	deco = ast.unparse(fn.decorator_list[0])
+	assert "whitelist" in deco and "POST" in deco
+	body = ast.unparse(fn)
+	assert "only_for" in body and "Legal Rules Reviewer" in body
