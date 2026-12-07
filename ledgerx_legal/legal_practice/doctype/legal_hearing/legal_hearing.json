@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 21:59:21.712903",
+ "creation": "2026-12-07 22:21:47.455082",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -12,7 +12,8 @@
   "hearing_time",
   "section_break_2",
   "result",
-  "next_hearing_date"
+  "next_hearing_date",
+  "reminder_sent_on"
  ],
  "fields": [
   {
@@ -67,10 +68,17 @@
    "fieldname": "next_hearing_date",
    "fieldtype": "Date",
    "label": "Next Hearing Date"
+  },
+  {
+   "fieldname": "reminder_sent_on",
+   "fieldtype": "Date",
+   "label": "WhatsApp Reminder Sent On",
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "links": [],
- "modified": "2026-12-07 21:59:21.712903",
+ "modified": "2026-12-07 22:21:47.455082",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Hearing",

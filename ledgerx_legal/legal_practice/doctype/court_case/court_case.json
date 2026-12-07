@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 21:59:21.712903",
+ "creation": "2026-12-07 22:21:47.455082",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -14,6 +14,9 @@
   "case_number",
   "case_year",
   "section_break_2",
+  "najiz_reference",
+  "najiz_link",
+  "section_break_3",
   "judgment_date"
  ],
  "fields": [
@@ -81,6 +84,23 @@
   {
    "fieldname": "section_break_2",
    "fieldtype": "Section Break",
+   "label": "Najiz and Official Records"
+  },
+  {
+   "fieldname": "najiz_reference",
+   "fieldtype": "Data",
+   "label": "Najiz Reference",
+   "description": "Entered by hand. LedgerX does not connect to Najiz."
+  },
+  {
+   "fieldname": "najiz_link",
+   "fieldtype": "Data",
+   "label": "Najiz Link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
    "label": "Judgment"
   },
   {
@@ -91,7 +111,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-07 21:59:21.712903",
+ "modified": "2026-12-07 22:21:47.455082",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Court Case",

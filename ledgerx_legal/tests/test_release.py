@@ -79,7 +79,7 @@ def test_export_requires_read_permission():
 
 
 def test_version_bumped():
-	assert 'version__ = "0.1.1"' in _src("__init__.py")
+	assert 'version__ = "0.2.0"' in _src("__init__.py")
 
 
 def test_export_is_post_because_it_writes_the_access_log():

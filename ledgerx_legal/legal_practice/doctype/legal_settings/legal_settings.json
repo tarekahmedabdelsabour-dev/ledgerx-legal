@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 22:21:47.455082",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "whatsapp_mode",
+  "default_country_code",
+  "section_break_2",
+  "whatsapp_phone_number_id",
+  "whatsapp_access_token",
+  "column_break_1",
+  "whatsapp_template_name",
+  "whatsapp_template_language",
+  "graph_api_version",
+  "section_break_3",
+  "auto_remind_hearings"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp"
+  },
+  {
+   "fieldname": "whatsapp_mode",
+   "fieldtype": "Select",
+   "label": "WhatsApp Mode",
+   "default": "Click-to-chat",
+   "options": "Off\nClick-to-chat\nCloud API",
+   "description": "Click-to-chat opens WhatsApp with a ready message and you press send. Cloud API sends by itself and needs a Meta WhatsApp Business account."
+  },
+  {
+   "fieldname": "default_country_code",
+   "fieldtype": "Data",
+   "label": "Default Country Code",
+   "default": "20",
+   "description": "Added to local numbers that start with 0. Egypt is 20."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Cloud API"
+  },
+  {
+   "fieldname": "whatsapp_phone_number_id",
+   "fieldtype": "Data",
+   "label": "WhatsApp Phone Number ID",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'"
+  },
+  {
+   "fieldname": "whatsapp_access_token",
+   "fieldtype": "Password",
+   "label": "WhatsApp Access Token",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "whatsapp_template_name",
+   "fieldtype": "Data",
+   "label": "Approved Template Name",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'",
+   "description": "An approved message template with one text parameter in the body."
+  },
+  {
+   "fieldname": "whatsapp_template_language",
+   "fieldtype": "Data",
+   "label": "Template Language",
+   "default": "ar",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'"
+  },
+  {
+   "fieldname": "graph_api_version",
+   "fieldtype": "Data",
+   "label": "API Version",
+   "default": "v21.0",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Automatic Reminders"
+  },
+  {
+   "fieldname": "auto_remind_hearings",
+   "fieldtype": "Check",
+   "label": "Remind Clients the Day Before a Hearing",
+   "depends_on": "eval:doc.whatsapp_mode=='Cloud API'",
+   "description": "Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 22:21:47.455082",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "Legal Admin",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Legal Lawyer"
+  },
+  {
+   "read": 1,
+   "role": "Legal Staff"
+  },
+  {
+   "read": 1,
+   "role": "Legal Accountant"
+  },
+  {
+   "read": 1,
+   "role": "Legal Rules Reviewer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "icon": "fa fa-cog",
+ "issingle": 1,
+ "track_changes": 1
+}

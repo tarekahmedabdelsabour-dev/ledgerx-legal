@@ -1,18 +1,23 @@
 A deadline cannot be moved to another case,لا يمكن نقل الميعاد إلى دعوى أخرى
 A posted transaction cannot be changed or deleted,لا يمكن تعديل أو حذف حركة مرحّلة
+API Version,إصدار الواجهة
 Accessed At,وقت الاطلاع
 Accounting,المحاسبة
 Action,الإجراء
 Actions,إجراءات
 Active,ساري
+Added to local numbers that start with 0. Egypt is 20.,يُضاف للأرقام المحلية التي تبدأ بصفر. مصر 20.
 Address,العنوان
 Administrative,إداري
 Agreement,الاتفاق
 Amount,المبلغ
+An approved message template with one text parameter in the body.,قالب رسالة معتمد فيه متغير نصي واحد في المتن.
 Appeal,استئناف
 Appeal and cassation periods count from this date. Deadlines are proposed from it.,تُحسب مواعيد الاستئناف والنقض من هذا التاريخ، وتُقترح المواعيد بناءً عليه.
 Appealed,تم الاستئناف
+Approved Template Name,اسم القالب المعتمد
 Arbitration,تحكيم
+Automatic Reminders,التذكير التلقائي
 Balance,الرصيد
 Bank Account (optional),الحساب البنكي (اختياري)
 Billable,قابل للفوترة
@@ -24,10 +29,14 @@ Case Year,سنة الدعوى
 Cassation,نقض
 Circuit,الدائرة
 Civil,مدني
+Click-to-chat,فتح واتساب برسالة جاهزة
+Click-to-chat opens WhatsApp with a ready message and you press send. Cloud API sends by itself and needs a Meta WhatsApp Business account.,الوضع الأول يفتح واتساب برسالة جاهزة وأنت تضغط إرسال. الوضع الثاني يرسل تلقائياً ويحتاج حساب Meta WhatsApp Business.
 Client,موكل
+Client Agreed to Receive WhatsApp Messages,الموكل وافق على استلام رسائل واتساب
 Client Trust Account (Liability),حساب أمانة الموكل (التزام)
 Client Trust Funds,أمانات العملاء
 Closed,مغلقة
+Cloud API,إرسال تلقائي (Cloud API)
 Commercial,تجاري
 Commercial Register,السجل التجاري
 Company,الشركة
@@ -40,6 +49,7 @@ Confirmed On,تاريخ التأكيد
 Contact,بيانات الاتصال
 Corporate,شركات
 Cost of Time,تكلفة الوقت
+Could not reach WhatsApp. Try again later.,تعذر الاتصال بواتساب. حاول لاحقاً.
 Counting,الحساب
 Country,الدولة
 Court,المحكمة
@@ -55,6 +65,7 @@ Date,التاريخ
 Deadline,الميعاد
 Deadline did not settle: check the recess and holiday settings,تعذر تحديد الميعاد: راجع إعدادات العطلة القضائية والإجازات
 Deadline due on {0}: {1},ميعاد يستحق في {0}: {1}
+Default Country Code,كود الدولة الافتراضي
 Default Jurisdiction,الاختصاص الافتراضي
 Deposit,إيداع
 Deposits less withdrawals and transfers to fees. Recalculated from posted transactions every time.,الإيداعات مطروحاً منها السحوبات والتحويلات للأتعاب. يُعاد حسابه من الحركات المرحّلة في كل مرة.
@@ -68,6 +79,8 @@ Draft,مسودة
 Due Date,تاريخ الاستحقاق
 Email,البريد الإلكتروني
 Ended,منتهٍ
+Entered by hand (for example the electronic invoice number). LedgerX does not connect to the tax authority here.,يُسجَّل يدوياً (مثل رقم الفاتورة الإلكترونية). لا يوجد اتصال هنا بمصلحة الضرائب.
+Entered by hand. LedgerX does not connect to Najiz.,يُسجَّل يدوياً. لا يوجد اتصال بين LedgerX وناجز.
 Expense,المصروف
 Expenses,المصروفات
 Explanation,الشرح
@@ -75,6 +88,7 @@ Export Matter,تصدير القضية
 Exported,صُدّر
 Family,أحوال شخصية
 Fee Type,نوع الأتعاب
+"Fill in the WhatsApp phone number ID, access token and template name in Legal Settings",أدخل معرّف رقم واتساب والمفتاح واسم القالب في إعدادات المحاماة
 First instance,أول درجة
 Fixed,مقطوعة
 Friday,الجمعة
@@ -123,6 +137,7 @@ Legal Party,طرف
 Legal Practice,المحاماة
 Legal Recess,عطلة قضائية
 Legal Services,خدمات قانونية
+Legal Settings,إعدادات المحاماة
 Legal Source and Notes,المصدر القانوني وملاحظات
 Legal Trust Account,حساب أمانات موكل
 Legal Trust Transaction,حركة أمانات
@@ -134,15 +149,20 @@ Matter,القضية
 Matter Profitability,ربحية القضايا
 Matter {0} has no active hourly fee agreement,القضية {0} ليس لها اتفاق أتعاب بالساعة ساري
 Member,عضو
+Messaged,تمت المراسلة
 Missed,فات
 Monday,الاثنين
 Move to the Next Working Day,الترحيل لأول يوم عمل
+Najiz Link,رابط ناجز
+Najiz Reference,مرجع ناجز
+Najiz and Official Records,ناجز والسجلات الرسمية
 National ID,الرقم القومي
 Next Hearing Date,تاريخ الجلسة القادمة
 No working day found: check the weekend and holiday settings,لا يوجد يوم عمل: راجع إعدادات العطلة الأسبوعية والإجازات
 Not reviewed,لم تُراجع
 Notes,ملاحظات
 Nothing to invoice for matter {0},لا يوجد ما يُفوتر في القضية {0}
+Off,متوقف
 Official,رسمية
 Official holidays change every year. Enter them here before relying on a deadline that falls near one.,الإجازات الرسمية تتغير كل سنة. سجلها هنا قبل الاعتماد على ميعاد يقع بالقرب منها.
 On hold,معلقة
@@ -171,6 +191,9 @@ Reason,السبب
 Receipt,الإيصال
 Recess row {0}: the end is before the start,صف العطلة {0}: النهاية قبل البداية
 Related,ذو صلة
+Remind Clients the Day Before a Hearing,تذكير الموكل قبل الجلسة بيوم
+Reminder: hearing in case {0} on {1},تذكير: جلسة في الدعوى {0} بتاريخ {1}
+Reminder: legal deadline in case {0} due on {1},تذكير: ميعاد قانوني في الدعوى {0} يستحق بتاريخ {1}
 Result,القرار
 Retainer,اشتراك دوري
 Review,المراجعة
@@ -185,18 +208,24 @@ Rule Review Status,حالة مراجعة القاعدة
 Rule {0} does not exist,القاعدة {0} غير موجودة
 Sales Invoice,فاتورة مبيعات
 Saturday,السبت
+Send WhatsApp,إرسال واتساب
+"Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default.",يرسل رسالة واحدة قبل كل جلسة بيوم، ولعملاء وافقوا على استلام رسائل واتساب فقط. متوقف افتراضياً.
+Sent,تم الإرسال
 "Set a default bank or cash account on the company, or choose a bank account on the trust account",حدد حساباً بنكياً أو نقدياً افتراضياً للشركة أو اختر حساباً بنكياً في حساب الأمانات
 Start Date,تاريخ البداية
 Start date is required,تاريخ البداية مطلوب
 Status,الحالة
 Success fee,نسبة نجاح
 Sunday,الأحد
+Tax Authority Reference,مرجع مصلحة الضرائب
 Team,الفريق
+Template Language,لغة القالب
 Terms,الشروط
 Territory,المنطقة
 The amount must be above zero,يجب أن يكون المبلغ أكبر من صفر
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
 The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.,الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.
+The client has no phone number,الموكل ليس له رقم هاتف
 The company has no 'Current Liabilities' account group,الشركة ليس لها مجموعة حسابات 'الخصوم المتداولة'
 The company has no default receivable account,الشركة ليس لها حساب مدينين افتراضي
 The deadline is {0},حالة الميعاد: {0}
@@ -208,6 +237,7 @@ The judgment or notification date the period counts from.,تاريخ الحكم 
 The matter is closed. Reopen it before adding a case.,القضية مغلقة. أعد فتحها قبل إضافة دعوى.
 The matter is {0},حالة القضية: {0}
 The period must be at least 1,يجب ألا تقل المدة عن 1
+The phone number is not valid,رقم الهاتف غير صحيح
 "The rule changed, so it must be reviewed again.",تغيرت القاعدة، لذلك يجب مراجعتها مرة أخرى.
 The rule must count at least 1 day/month/year,يجب أن تحسب القاعدة يوماً أو شهراً أو سنة على الأقل
 The rule or calendar changed since this deadline was proposed (it now comes to {0}). Recalculate it first.,تغيّرت القاعدة أو التقويم منذ اقتراح هذا الميعاد (أصبح الآن {0}). أعد حسابه أولاً.
@@ -217,10 +247,13 @@ The transfer is more than the amount still due on the invoice,المبلغ ال�
 The withdrawal is more than the client's trust balance,المبلغ المسحوب أكبر من رصيد أمانة الموكل
 There are no billable hours to invoice,لا توجد ساعات قابلة للفوترة
 This client already has a trust account for this company,لهذا الموكل حساب أمانات بالفعل في هذه الشركة
+This client has not agreed to receive WhatsApp messages,هذا الموكل لم يوافق على استلام رسائل واتساب
+This document type cannot be sent,لا يمكن إرسال هذا النوع من المستندات
 This document type is not logged,هذا النوع من المستندات غير مسجل في السجل
 This entry belongs to a posted trust transaction. Correct it with an opposite trust transaction.,هذا القيد تابع لحركة أمانات مرحّلة. صحّحه بحركة أمانات عكسية.
 This rule is already reviewed,هذه القاعدة تمت مراجعتها بالفعل
 Thursday,الخميس
+Tick only after the client agreed. Automatic messages are never sent without it.,علّم فقط بعد موافقة الموكل. لا تُرسل رسائل تلقائية بدونها.
 Title,العنوان
 To,إلى
 Transaction,الحركة
@@ -237,6 +270,13 @@ User,المستخدم
 Wednesday,الأربعاء
 Weekend,العطلة الأسبوعية
 Weekend days must be 0-6,أيام العطلة الأسبوعية يجب أن تكون من 0 إلى 6
+WhatsApp,واتساب
+WhatsApp Access Token,مفتاح الوصول لواتساب
+WhatsApp Mode,وضع واتساب
+WhatsApp Phone Number ID,معرّف رقم واتساب
+WhatsApp Reminder Sent On,تاريخ إرسال تذكير واتساب
+WhatsApp is turned off in Legal Settings,واتساب متوقف في إعدادات المحاماة
+"WhatsApp rejected the message. Check the template, the number and the access token.",رفض واتساب الرسالة. راجع القالب والرقم ومفتاح الوصول.
 Withdrawal,سحب
 Witness,شاهد
 You are not allowed to create deadlines,غير مسموح لك بإنشاء مواعيد

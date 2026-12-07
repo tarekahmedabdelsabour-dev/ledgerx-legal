@@ -26,7 +26,10 @@ def ensure_roles():
 CUSTOM_FIELDS = {
 	"Timesheet Detail": [dict(fieldname="legal_matter", fieldtype="Link", options="Legal Matter", label="Legal Matter",
 		insert_after="project", in_list_view=1)],
-	"Sales Invoice": [dict(fieldname="legal_matter", fieldtype="Link", options="Legal Matter", label="Legal Matter",
+	"Sales Invoice": [dict(fieldname="legal_tax_reference", fieldtype="Data", label="Tax Authority Reference",
+		insert_after="legal_matter", no_copy=1,
+		description="Entered by hand (for example the electronic invoice number). LedgerX does not connect to the tax authority here."),
+	dict(fieldname="legal_matter", fieldtype="Link", options="Legal Matter", label="Legal Matter",
 		insert_after="customer_name", read_only=1, no_copy=1, in_standard_filter=1)],
 }
 

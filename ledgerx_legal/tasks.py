@@ -6,6 +6,7 @@ WINDOW_DAYS = 7
 
 def daily():
 	remind_due_deadlines()
+	remind_hearings_by_whatsapp()
 
 
 def remind_due_deadlines():
@@ -31,3 +32,25 @@ def remind_due_deadlines():
 				}).insert(ignore_permissions=True)
 			except Exception:  # one bad user must not stop everyone else's reminders
 				frappe.log_error(title="ledgerx_legal reminder failed")
+
+
+def remind_hearings_by_whatsapp():
+	"""Day-before WhatsApp reminder for each hearing. Needs Cloud API mode and the setting switched on; goes only to
+	clients who agreed to receive WhatsApp messages; each hearing is messaged at most once."""
+	from ledgerx_legal.utils import whatsapp_send as ws
+
+	settings = frappe.get_single("Legal Settings")
+	if settings.whatsapp_mode != "Cloud API" or not settings.auto_remind_hearings:
+		return
+	tomorrow = frappe.utils.add_days(frappe.utils.today(), 1)
+	for h in frappe.get_all("Legal Hearing", filters={"hearing_date": tomorrow, "reminder_sent_on": ["is", "not set"]},
+	                        fields=["name", "matter", "court_case", "hearing_date"]):
+		try:
+			client = ws.client_phone(h.matter)
+			if not (client and client.phone and client.whatsapp_opt_in):
+				continue
+			ws.send_cloud(settings, client.phone, ws.hearing_text(frappe._dict(h)))
+			frappe.db.set_value("Legal Hearing", h.name, "reminder_sent_on", frappe.utils.today())
+			frappe.db.commit()
+		except Exception:  # one bad number must not stop the other reminders
+			frappe.log_error(title="ledgerx_legal hearing reminder failed")

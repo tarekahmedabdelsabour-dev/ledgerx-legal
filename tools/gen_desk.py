@@ -23,6 +23,7 @@ ITEMS = [
 	("Legal Jurisdiction", "Legal Jurisdiction", "DocType", "scale", None),
 	("Legal Deadline Rule", "Legal Deadline Rule", "DocType", "hourglass", None),
 	("Legal Access Log", "Legal Access Log", "DocType", "eye", None),
+	("Legal Settings", "Legal Settings", "DocType", "settings", None),
 ]
 
 

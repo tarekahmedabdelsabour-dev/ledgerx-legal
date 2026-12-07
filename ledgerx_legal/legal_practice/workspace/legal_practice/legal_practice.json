@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"lp_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Legal Practice</b></span>\", \"col\": 12}}, {\"id\": \"lp_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Matter\", \"col\": 3}}, {\"id\": \"lp_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Party\", \"col\": 3}}, {\"id\": \"lp_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Court Case\", \"col\": 3}}, {\"id\": \"lp_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Hearing\", \"col\": 3}}, {\"id\": \"lp_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Deadline\", \"col\": 3}}, {\"id\": \"lp_sc_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Fee Agreement\", \"col\": 3}}, {\"id\": \"lp_sc_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Expense\", \"col\": 3}}, {\"id\": \"lp_sc_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Trust Account\", \"col\": 3}}, {\"id\": \"lp_sc_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Trust Transaction\", \"col\": 3}}, {\"id\": \"lp_sc_9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Matter Profitability\", \"col\": 3}}, {\"id\": \"lp_sc_10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Jurisdiction\", \"col\": 3}}, {\"id\": \"lp_sc_11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Deadline Rule\", \"col\": 3}}, {\"id\": \"lp_sc_12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Access Log\", \"col\": 3}}]",
+ "content": "[{\"id\": \"lp_header\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Legal Practice</b></span>\", \"col\": 12}}, {\"id\": \"lp_sc_0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Matter\", \"col\": 3}}, {\"id\": \"lp_sc_1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Party\", \"col\": 3}}, {\"id\": \"lp_sc_2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Court Case\", \"col\": 3}}, {\"id\": \"lp_sc_3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Hearing\", \"col\": 3}}, {\"id\": \"lp_sc_4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Deadline\", \"col\": 3}}, {\"id\": \"lp_sc_5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Fee Agreement\", \"col\": 3}}, {\"id\": \"lp_sc_6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Expense\", \"col\": 3}}, {\"id\": \"lp_sc_7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Trust Account\", \"col\": 3}}, {\"id\": \"lp_sc_8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Trust Transaction\", \"col\": 3}}, {\"id\": \"lp_sc_9\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Matter Profitability\", \"col\": 3}}, {\"id\": \"lp_sc_10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Jurisdiction\", \"col\": 3}}, {\"id\": \"lp_sc_11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Deadline Rule\", \"col\": 3}}, {\"id\": \"lp_sc_12\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Access Log\", \"col\": 3}}, {\"id\": \"lp_sc_13\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Legal Settings\", \"col\": 3}}]",
  "creation": "2026-12-07 06:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -99,6 +99,12 @@
   {
    "label": "Legal Access Log",
    "link_to": "Legal Access Log",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Legal Settings",
+   "link_to": "Legal Settings",
    "type": "DocType",
    "doc_view": "List"
   }

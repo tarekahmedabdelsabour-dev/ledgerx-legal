@@ -152,3 +152,35 @@ AR.update({
 	"RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT": "القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه",
 })
 AR.update({"Create a {0} that is not a group first": "أنشئ {0} غير مجموعة أولاً", "Customer Group": "مجموعة العملاء", "Territory": "المنطقة"})
+AR.update({
+	"Legal Settings": "إعدادات المحاماة", "WhatsApp": "واتساب", "WhatsApp Mode": "وضع واتساب", "Off": "متوقف",
+	"Click-to-chat": "فتح واتساب برسالة جاهزة", "Cloud API": "إرسال تلقائي (Cloud API)",
+	"Click-to-chat opens WhatsApp with a ready message and you press send. Cloud API sends by itself and needs a Meta WhatsApp Business account.":
+		"الوضع الأول يفتح واتساب برسالة جاهزة وأنت تضغط إرسال. الوضع الثاني يرسل تلقائياً ويحتاج حساب Meta WhatsApp Business.",
+	"Default Country Code": "كود الدولة الافتراضي", "Added to local numbers that start with 0. Egypt is 20.": "يُضاف للأرقام المحلية التي تبدأ بصفر. مصر 20.",
+	"WhatsApp Phone Number ID": "معرّف رقم واتساب", "WhatsApp Access Token": "مفتاح الوصول لواتساب",
+	"Approved Template Name": "اسم القالب المعتمد", "An approved message template with one text parameter in the body.": "قالب رسالة معتمد فيه متغير نصي واحد في المتن.",
+	"Template Language": "لغة القالب", "API Version": "إصدار الواجهة", "Automatic Reminders": "التذكير التلقائي",
+	"Remind Clients the Day Before a Hearing": "تذكير الموكل قبل الجلسة بيوم",
+	"Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default.":
+		"يرسل رسالة واحدة قبل كل جلسة بيوم، ولعملاء وافقوا على استلام رسائل واتساب فقط. متوقف افتراضياً.",
+	"Client Agreed to Receive WhatsApp Messages": "الموكل وافق على استلام رسائل واتساب",
+	"Tick only after the client agreed. Automatic messages are never sent without it.": "علّم فقط بعد موافقة الموكل. لا تُرسل رسائل تلقائية بدونها.",
+	"Najiz and Official Records": "ناجز والسجلات الرسمية", "Najiz Reference": "مرجع ناجز",
+	"Entered by hand. LedgerX does not connect to Najiz.": "يُسجَّل يدوياً. لا يوجد اتصال بين LedgerX وناجز.", "Najiz Link": "رابط ناجز",
+	"WhatsApp Reminder Sent On": "تاريخ إرسال تذكير واتساب", "Tax Authority Reference": "مرجع مصلحة الضرائب",
+	"Entered by hand (for example the electronic invoice number). LedgerX does not connect to the tax authority here.":
+		"يُسجَّل يدوياً (مثل رقم الفاتورة الإلكترونية). لا يوجد اتصال هنا بمصلحة الضرائب.",
+	"Messaged": "تمت المراسلة", "Send WhatsApp": "إرسال واتساب",
+	"Reminder: hearing in case {0} on {1}": "تذكير: جلسة في الدعوى {0} بتاريخ {1}",
+	"Reminder: legal deadline in case {0} due on {1}": "تذكير: ميعاد قانوني في الدعوى {0} يستحق بتاريخ {1}",
+	"Fill in the WhatsApp phone number ID, access token and template name in Legal Settings": "أدخل معرّف رقم واتساب والمفتاح واسم القالب في إعدادات المحاماة",
+	"The phone number is not valid": "رقم الهاتف غير صحيح",
+	"Could not reach WhatsApp. Try again later.": "تعذر الاتصال بواتساب. حاول لاحقاً.",
+	"WhatsApp rejected the message. Check the template, the number and the access token.": "رفض واتساب الرسالة. راجع القالب والرقم ومفتاح الوصول.",
+	"WhatsApp is turned off in Legal Settings": "واتساب متوقف في إعدادات المحاماة",
+	"This client has not agreed to receive WhatsApp messages": "هذا الموكل لم يوافق على استلام رسائل واتساب",
+	"The client has no phone number": "الموكل ليس له رقم هاتف",
+	"This document type cannot be sent": "لا يمكن إرسال هذا النوع من المستندات",
+})
+AR.update({"Sent": "تم الإرسال"})

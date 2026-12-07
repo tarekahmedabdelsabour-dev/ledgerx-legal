@@ -243,3 +243,38 @@ def export_matter(matter):
 	}
 	_write_log("Legal Matter", matter, "Exported")
 	return out
+
+
+SENDABLE = {"Legal Hearing", "Legal Deadline"}
+
+
+@frappe.whitelist(methods=["POST"])
+def send_whatsapp(doctype, name):
+	"""Message the client about a hearing or deadline. Click-to-chat mode returns a wa.me link for the lawyer to send;
+	Cloud API mode sends it (only to a client who agreed to receive WhatsApp messages)."""
+	from ledgerx_legal.utils import whatsapp_send as ws
+	from ledgerx_legal.utils.whatsapp import build_link
+
+	if doctype not in SENDABLE:
+		frappe.throw(_("This document type cannot be sent"))
+	frappe.has_permission(doctype, "read", name, throw=True)
+	frappe.only_for(("Legal Admin", "Legal Lawyer", "Legal Staff"))
+	settings = frappe.get_single("Legal Settings")
+	mode = settings.whatsapp_mode or "Click-to-chat"
+	if mode == "Off":
+		frappe.throw(_("WhatsApp is turned off in Legal Settings"))
+	doc = frappe.get_doc(doctype, name)
+	client = ws.client_phone(doc.matter)
+	if not (client and client.phone):
+		frappe.throw(_("The client has no phone number"))
+	text = ws.hearing_text(doc) if doctype == "Legal Hearing" else ws.deadline_text(doc)
+	if mode == "Click-to-chat":
+		try:
+			return {"mode": "link", "url": build_link(client.phone, text, settings.default_country_code or "20")}
+		except ValueError as e:
+			frappe.throw(_(str(e)))
+	if not client.whatsapp_opt_in:
+		frappe.throw(_("This client has not agreed to receive WhatsApp messages"))
+	ws.send_cloud(settings, client.phone, text)
+	_write_log(doctype, name, "Messaged")
+	return {"mode": "sent"}

@@ -105,6 +105,8 @@ DOCTYPES.append(dict(
 		C(),
 		F("national_id", "Data", "National ID"),
 		F("commercial_register", "Data", "Commercial Register"),
+		F("whatsapp_opt_in", "Check", "Client Agreed to Receive WhatsApp Messages",
+			description="Tick only after the client agreed. Automatic messages are never sent without it."),
 		F("customer", "Link", "Customer", options="Customer", read_only=1, no_copy=1,
 			description="Created automatically for clients so invoices and payments go through accounting."),
 		S("Contact"),
@@ -158,6 +160,9 @@ DOCTYPES.append(dict(
 		F("circuit", "Data", "Circuit"),
 		F("case_number", "Data", "Case Number", reqd=1, in_list_view=1),
 		F("case_year", "Int", "Case Year"),
+		S("Najiz and Official Records"),
+		F("najiz_reference", "Data", "Najiz Reference", description="Entered by hand. LedgerX does not connect to Najiz."),
+		F("najiz_link", "Data", "Najiz Link", options="URL"),
 		S("Judgment"),
 		F("judgment_date", "Date", "Judgment Date",
 			description="Appeal and cassation periods count from this date. Deadlines are proposed from it."),
@@ -177,6 +182,7 @@ DOCTYPES.append(dict(
 		S("Outcome"),
 		F("result", "Small Text", "Result"),
 		F("next_hearing_date", "Date", "Next Hearing Date"),
+		F("reminder_sent_on", "Date", "WhatsApp Reminder Sent On", read_only=1, no_copy=1),
 	],
 ))
 
@@ -288,7 +294,29 @@ DOCTYPES.append(dict(
 		F("user", "Link", "User", options="User", read_only=1, in_list_view=1, in_standard_filter=1),
 		F("reference_doctype", "Data", "Document Type", read_only=1, in_list_view=1, in_standard_filter=1),
 		F("reference_name", "Data", "Document Name", read_only=1, in_list_view=1),
-		F("action", "Select", "Action", read_only=1, in_list_view=1, options="Opened\nExported"),
+		F("action", "Select", "Action", read_only=1, in_list_view=1, options="Opened\nExported\nMessaged"),
 		F("accessed_at", "Datetime", "Accessed At", read_only=1, in_list_view=1),
+	],
+))
+
+# --------------------------------------------------------------------------- WhatsApp settings
+DOCTYPES.append(dict(
+	name="Legal Settings", single=True, icon="fa fa-cog", perms="settings",
+	fields=[
+		S("WhatsApp"),
+		F("whatsapp_mode", "Select", "WhatsApp Mode", default="Click-to-chat", options="Off\nClick-to-chat\nCloud API",
+			description="Click-to-chat opens WhatsApp with a ready message and you press send. Cloud API sends by itself and needs a Meta WhatsApp Business account."),
+		F("default_country_code", "Data", "Default Country Code", default="20", description="Added to local numbers that start with 0. Egypt is 20."),
+		S("Cloud API"),
+		F("whatsapp_phone_number_id", "Data", "WhatsApp Phone Number ID", depends_on="eval:doc.whatsapp_mode=='Cloud API'"),
+		F("whatsapp_access_token", "Password", "WhatsApp Access Token", depends_on="eval:doc.whatsapp_mode=='Cloud API'"),
+		C(),
+		F("whatsapp_template_name", "Data", "Approved Template Name", depends_on="eval:doc.whatsapp_mode=='Cloud API'",
+			description="An approved message template with one text parameter in the body."),
+		F("whatsapp_template_language", "Data", "Template Language", default="ar", depends_on="eval:doc.whatsapp_mode=='Cloud API'"),
+		F("graph_api_version", "Data", "API Version", default="v21.0", depends_on="eval:doc.whatsapp_mode=='Cloud API'"),
+		S("Automatic Reminders"),
+		F("auto_remind_hearings", "Check", "Remind Clients the Day Before a Hearing", depends_on="eval:doc.whatsapp_mode=='Cloud API'",
+			description="Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default."),
 	],
 ))
