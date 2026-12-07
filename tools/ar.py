@@ -151,3 +151,4 @@ AR.update({
 	"Complete Deadline": "تم تنفيذ الميعاد", "Mark as Missed": "تأشير كفائت",
 	"RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT": "القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه",
 })
+AR.update({"Create a {0} that is not a group first": "أنشئ {0} غير مجموعة أولاً", "Customer Group": "مجموعة العملاء", "Territory": "المنطقة"})

@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 12:05:12.693115",
+ "creation": "2026-12-07 21:59:21.712903",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -32,7 +32,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-07 12:05:12.693115",
+ "modified": "2026-12-07 21:59:21.712903",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Holiday",

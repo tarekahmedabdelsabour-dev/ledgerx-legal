@@ -79,3 +79,8 @@ def test_unreviewed_rule_is_shown_on_deadline():  # finding 8
 	assert "rule_review_status" in _src("legal_practice", "doctype", "legal_deadline", "legal_deadline.json")
 	assert "rule_review_status" in _src("legal_practice", "doctype", "legal_deadline", "legal_deadline.js")
 	assert "review" in _src("tasks.py").lower()
+
+
+def test_customer_group_and_territory_are_never_group_nodes():
+	body = _src("legal_practice", "doctype", "legal_party", "legal_party.py")
+	assert body.count("is_group") >= 2 and "_leaf" in body

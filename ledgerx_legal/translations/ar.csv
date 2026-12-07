@@ -44,11 +44,13 @@ Counting,الحساب
 Country,الدولة
 Court,المحكمة
 Court Case,دعوى قضائية
+Create a {0} that is not a group first,أنشئ {0} غير مجموعة أولاً
 Created automatically for clients so invoices and payments go through accounting.,يُنشأ تلقائياً للموكلين لتمر الفواتير والمدفوعات عبر المحاسبة.
 Created for this client under Client Trust Funds. Client money never mixes with the firm's.,يُنشأ لهذا الموكل تحت أمانات العملاء. أموال الموكل لا تختلط بأموال المكتب.
 Criminal,جنائي
 Currency,العملة
 Customer,العميل
+Customer Group,مجموعة العملاء
 Date,التاريخ
 Deadline,الميعاد
 Deadline did not settle: check the recess and holiday settings,تعذر تحديد الميعاد: راجع إعدادات العطلة القضائية والإجازات
@@ -191,6 +193,7 @@ Success fee,نسبة نجاح
 Sunday,الأحد
 Team,الفريق
 Terms,الشروط
+Territory,المنطقة
 The amount must be above zero,يجب أن يكون المبلغ أكبر من صفر
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
 The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.,الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.
