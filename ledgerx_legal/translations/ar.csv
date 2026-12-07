@@ -1,9 +1,14 @@
+Active,ساري
 Address,العنوان
 Administrative,إداري
+Agreement,الاتفاق
+Amount,المبلغ
 Appeal,استئناف
 Appeal and cassation periods count from this date. Deadlines are proposed from it.,تُحسب مواعيد الاستئناف والنقض من هذا التاريخ، وتُقترح المواعيد بناءً عليه.
 Appealed,تم الاستئناف
 Arbitration,تحكيم
+Billable,قابل للفوترة
+Billed Fees,الأتعاب المفوترة
 Calendar,التقويم
 Case,الدعوى
 Case Number,رقم الدعوى
@@ -22,12 +27,14 @@ Confirmed By,أكده
 Confirmed On,تاريخ التأكيد
 Contact,بيانات الاتصال
 Corporate,شركات
+Cost of Time,تكلفة الوقت
 Counting,الحساب
 Country,الدولة
 Court,المحكمة
 Court Case,دعوى قضائية
 Created automatically for clients so invoices and payments go through accounting.,يُنشأ تلقائياً للموكلين لتمر الفواتير والمدفوعات عبر المحاسبة.
 Criminal,جنائي
+Currency,العملة
 Customer,العميل
 Date,التاريخ
 Deadline,الميعاد
@@ -38,17 +45,28 @@ Do Not Count the Start Day,عدم احتساب يوم البداية
 Done,تم
 Due Date,تاريخ الاستحقاق
 Email,البريد الإلكتروني
+Ended,منتهٍ
+Expense,المصروف
+Expenses,المصروفات
 Explanation,الشرح
 Family,أحوال شخصية
+Fee Type,نوع الأتعاب
 First instance,أول درجة
+Fixed,مقطوعة
 Friday,الجمعة
 From,من
+Group By,تجميع حسب
 Hearing,الجلسة
 Hearing Date,تاريخ الجلسة
 Hearing Time,وقت الجلسة
 Holidays,الإجازات الرسمية
+Hourly,بالساعة
+Hourly Rate,سعر الساعة
+Hours,الساعات
+Hours must be above zero and the rate cannot be negative,يجب أن تكون الساعات أكبر من صفر وألا يكون السعر سالباً
 How this date was reached,كيف تم الوصول لهذا التاريخ
 "If the last day is a weekend or holiday, the deadline moves to the next working day.",إذا وقع آخر يوم في عطلة أسبوعية أو إجازة رسمية ينتقل الميعاد لأول يوم عمل.
+Invoiced,تمت فوترته
 Judgment,الحكم
 Judgment Date,تاريخ الحكم
 Judgment issued,صدر الحكم
@@ -59,20 +77,31 @@ Jurisdiction Name,اسم الاختصاص
 Kind,النوع
 Label,الوصف
 Labor,عمالي
+Lawyer,المحامي
 Lead,مسؤول
 Leave empty to use the default jurisdiction.,اتركه فارغاً لاستخدام الاختصاص الافتراضي.
 Legal Deadline,ميعاد قانوني
 Legal Deadline Rule,قاعدة ميعاد قانوني
+Legal Expense,مصروف قضية
+Legal Expenses,مصروفات قانونية
+Legal Expenses (billable),مصروفات قانونية (قابلة للفوترة)
+Legal Fee Agreement,اتفاق أتعاب
+Legal Fees,أتعاب قانونية
 Legal Hearing,جلسة
 Legal Holiday,إجازة
 Legal Jurisdiction,اختصاص قضائي
 Legal Matter,قضية
 Legal Matter Team,فريق القضية
 Legal Party,طرف
+Legal Practice,المحاماة
 Legal Recess,عطلة قضائية
+Legal Services,خدمات قانونية
 Legal Source and Notes,المصدر القانوني وملاحظات
 Level,الدرجة
+Margin,الهامش
 Matter,القضية
+Matter Profitability,ربحية القضايا
+Matter {0} has no active hourly fee agreement,القضية {0} ليس لها اتفاق أتعاب بالساعة ساري
 Member,عضو
 Missed,فات
 Monday,الاثنين
@@ -81,6 +110,7 @@ National ID,الرقم القومي
 Next Hearing Date,تاريخ الجلسة القادمة
 Not reviewed,لم تُراجع
 Notes,ملاحظات
+Nothing to invoice for matter {0},لا يوجد ما يُفوتر في القضية {0}
 Official,رسمية
 Official holidays change every year. Enter them here before relying on a deadline that falls near one.,الإجازات الرسمية تتغير كل سنة. سجلها هنا قبل الاعتماد على ميعاد يقع بالقرب منها.
 On hold,معلقة
@@ -98,8 +128,10 @@ Phone,الهاتف
 Practice Area,مجال القضية
 Proposed,مقترح
 Real Estate,عقاري
+Receipt,الإيصال
 Related,ذو صلة
 Result,القرار
+Retainer,اشتراك دوري
 Review,المراجعة
 Review Status,حالة المراجعة
 Reviewed,تمت المراجعة
@@ -109,15 +141,20 @@ Role,الدور
 Rule,القاعدة
 Rule Name,اسم القاعدة
 Rule {0} does not exist,القاعدة {0} غير موجودة
+Sales Invoice,فاتورة مبيعات
 Saturday,السبت
 Start Date,تاريخ البداية
 Status,الحالة
+Success fee,نسبة نجاح
 Sunday,الأحد
 Team,الفريق
+Terms,الشروط
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
 The deadline is {0},حالة الميعاد: {0}
 The judgment or notification date the period counts from.,تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.
+The matter is {0},حالة القضية: {0}
 "The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.",القاعدة {0} لم يراجعها محامٍ بعد، لذلك لا يمكن تأكيد هذا الميعاد حالياً.
+There are no billable hours to invoice,لا توجد ساعات قابلة للفوترة
 This rule is already reviewed,هذه القاعدة تمت مراجعتها بالفعل
 Thursday,الخميس
 Title,العنوان
@@ -129,6 +166,7 @@ User,المستخدم
 Wednesday,الأربعاء
 Weekend,العطلة الأسبوعية
 Witness,شاهد
+You are not allowed to invoice this matter,غير مسموح لك بفوترة هذه القضية
 days,أيام
 extend_to_end,التمديد لنهاية العطلة
 extend_to_end: a deadline that falls inside the recess moves to the day after it ends.,التمديد لنهاية العطلة: الميعاد الذي يقع داخل العطلة القضائية ينتقل لليوم التالي لانتهائها.

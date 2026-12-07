@@ -65,3 +65,21 @@ AR.update({
 	"The deadline is {0}": "حالة الميعاد: {0}",
 	"Deadline due on {0}: {1}": "ميعاد يستحق في {0}: {1}",
 })
+AR.update({
+	"Legal Fee Agreement": "اتفاق أتعاب", "Legal Expense": "مصروف قضية", "Agreement": "الاتفاق", "Fee Type": "نوع الأتعاب",
+	"Hourly": "بالساعة", "Fixed": "مقطوعة", "Retainer": "اشتراك دوري", "Success fee": "نسبة نجاح", "Active": "ساري",
+	"Ended": "منتهٍ", "Hourly Rate": "سعر الساعة", "Amount": "المبلغ", "Currency": "العملة", "Terms": "الشروط",
+	"Expense": "المصروف", "Billable": "قابل للفوترة", "Invoiced": "تمت فوترته", "Sales Invoice": "فاتورة مبيعات",
+	"Receipt": "الإيصال", "Legal Matter": "قضية",
+	"Legal Matter": "قضية", "Legal Practice": "المحاماة", "Legal Fees": "أتعاب قانونية", "Legal Expenses": "مصروفات قانونية",
+	"Matter Profitability": "ربحية القضايا", "Group By": "تجميع حسب", "Lawyer": "المحامي", "Billed Fees": "الأتعاب المفوترة",
+	"Cost of Time": "تكلفة الوقت", "Expenses": "المصروفات", "Margin": "الهامش", "Hours": "الساعات",
+	"There are no billable hours to invoice": "لا توجد ساعات قابلة للفوترة",
+	"Hours must be above zero and the rate cannot be negative": "يجب أن تكون الساعات أكبر من صفر وألا يكون السعر سالباً",
+	"The matter is {0}": "حالة القضية: {0}",
+	"Matter {0} has no active hourly fee agreement": "القضية {0} ليس لها اتفاق أتعاب بالساعة ساري",
+	"Nothing to invoice for matter {0}": "لا يوجد ما يُفوتر في القضية {0}",
+	"Legal Services": "خدمات قانونية", "Legal Expenses (billable)": "مصروفات قانونية (قابلة للفوترة)",
+	"You are not allowed to invoice this matter": "غير مسموح لك بفوترة هذه القضية",
+	"Matter": "القضية", "Date": "التاريخ",
+})

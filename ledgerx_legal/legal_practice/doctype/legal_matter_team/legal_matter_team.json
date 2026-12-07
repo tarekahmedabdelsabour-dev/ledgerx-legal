@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 06:41:13.743203",
+ "creation": "2026-12-07 06:42:03.774516",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -26,7 +26,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-07 06:41:13.743203",
+ "modified": "2026-12-07 06:42:03.774516",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Matter Team",

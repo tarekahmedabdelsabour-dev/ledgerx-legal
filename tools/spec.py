@@ -201,3 +201,39 @@ DOCTYPES.append(dict(
 		F("confirmed_on", "Date", "Confirmed On", read_only=1, no_copy=1),
 	],
 ))
+
+# --------------------------------------------------------------------------- fees and expenses
+DOCTYPES.append(dict(
+	name="Legal Fee Agreement", autoname="format:FEE-{YYYY}-{#####}", title_field="matter", icon="fa fa-handshake-o",
+	search_fields="matter,fee_type,status", perms="practice",
+	fields=[
+		S("Agreement"),
+		F("matter", "Link", "Matter", options="Legal Matter", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("fee_type", "Select", "Fee Type", reqd=1, in_list_view=1, default="Hourly", options="Hourly\nFixed\nRetainer\nSuccess fee"),
+		F("status", "Select", "Status", default="Active", options="Active\nEnded", in_list_view=1),
+		C(),
+		F("rate", "Currency", "Hourly Rate", depends_on="eval:doc.fee_type=='Hourly'", mandatory_depends_on="eval:doc.fee_type=='Hourly'"),
+		F("amount", "Currency", "Amount", depends_on="eval:doc.fee_type!='Hourly'"),
+		F("currency", "Link", "Currency", options="Currency"),
+		S("Terms"),
+		F("terms", "Small Text", "Terms"),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Expense", autoname="format:LEX-{YYYY}-{#####}", title_field="description", icon="fa fa-money",
+	search_fields="matter,description", perms="practice",
+	fields=[
+		S("Expense"),
+		F("matter", "Link", "Matter", options="Legal Matter", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("expense_date", "Date", "Date", reqd=1, default="Today", in_list_view=1),
+		F("description", "Data", "Description", reqd=1, in_list_view=1),
+		C(),
+		F("amount", "Currency", "Amount", reqd=1, in_list_view=1),
+		F("billable", "Check", "Billable", default=1, in_list_view=1),
+		F("invoiced", "Check", "Invoiced", read_only=1, no_copy=1, in_list_view=1),
+		F("sales_invoice", "Link", "Sales Invoice", options="Sales Invoice", read_only=1, no_copy=1),
+		S("Receipt"),
+		F("receipt", "Attach", "Receipt"),
+	],
+))

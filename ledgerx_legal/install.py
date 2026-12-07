@@ -23,6 +23,20 @@ def ensure_roles():
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)
 
 
+CUSTOM_FIELDS = {
+	"Timesheet Detail": [dict(fieldname="legal_matter", fieldtype="Link", options="Legal Matter", label="Legal Matter",
+		insert_after="project", in_list_view=1)],
+	"Sales Invoice": [dict(fieldname="legal_matter", fieldtype="Link", options="Legal Matter", label="Legal Matter",
+		insert_after="customer_name", read_only=1, no_copy=1, in_standard_filter=1)],
+}
+
+
+def ensure_custom_fields():
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+	create_custom_fields(CUSTOM_FIELDS, update=True)
+
+
 def seed_egypt():
 	"""Idempotent: creates the Egypt jurisdiction and draft rules once; never overwrites or re-marks anything."""
 	from ledgerx_legal.api import WEEKDAY_FIELDS
@@ -55,6 +69,7 @@ def after_install():
 	_run(ensure_modules)
 	_run(ensure_roles)
 	_run(seed_egypt)
+	_run(ensure_custom_fields)
 	frappe.clear_cache()
 
 
@@ -62,4 +77,5 @@ def after_migrate():
 	_run(ensure_modules)
 	_run(ensure_roles)
 	_run(seed_egypt)
+	_run(ensure_custom_fields)
 	frappe.clear_cache()
