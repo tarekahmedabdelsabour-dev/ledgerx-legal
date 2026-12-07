@@ -237,3 +237,44 @@ DOCTYPES.append(dict(
 		F("receipt", "Attach", "Receipt"),
 	],
 ))
+
+# --------------------------------------------------------------------------- client trust accounts
+DOCTYPES.append(dict(
+	name="Legal Trust Account", autoname="format:TRU-{#####}", title_field="client", icon="fa fa-lock",
+	search_fields="client,company", perms="trust",
+	fields=[
+		S("Trust Account"),
+		F("client", "Link", "Client", options="Legal Party", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("company", "Link", "Company", options="Company", reqd=1, in_list_view=1),
+		C(),
+		F("balance", "Currency", "Balance", read_only=1, in_list_view=1, no_copy=1,
+			description="Deposits less withdrawals and transfers to fees. Recalculated from posted transactions every time."),
+		S("Accounting"),
+		F("account", "Link", "Client Trust Account (Liability)", options="Account", read_only=1, no_copy=1,
+			description="Created for this client under Client Trust Funds. Client money never mixes with the firm's."),
+		C(),
+		F("bank_account", "Link", "Bank Account (optional)", options="Account",
+			description="The bank account that holds this client's money. Leave empty to use the company's default bank or cash account."),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Trust Transaction", autoname="format:TTX-{YYYY}-{#####}", title_field="trust_account", icon="fa fa-exchange",
+	search_fields="trust_account,kind,status", perms="trust",
+	fields=[
+		S("Transaction"),
+		F("trust_account", "Link", "Trust Account", options="Legal Trust Account", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("kind", "Select", "Kind", reqd=1, in_list_view=1, options="Deposit\nWithdrawal\nTransfer to fees"),
+		F("amount", "Currency", "Amount", reqd=1, in_list_view=1),
+		C(),
+		F("posting_date", "Date", "Posting Date", reqd=1, default="Today"),
+		F("status", "Select", "Status", read_only=1, default="Draft", options="Draft\nPosted", in_list_view=1,
+			in_standard_filter=1, no_copy=1),
+		F("invoice", "Link", "Sales Invoice", options="Sales Invoice", depends_on="eval:doc.kind=='Transfer to fees'",
+			mandatory_depends_on="eval:doc.kind=='Transfer to fees'",
+			description="The invoice this fee transfer pays. It cannot be more than the amount still due."),
+		S("Details"),
+		F("reason", "Small Text", "Reason", reqd=1),
+		F("journal_entry", "Link", "Journal Entry", options="Journal Entry", read_only=1, no_copy=1),
+	],
+))

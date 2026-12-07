@@ -6,6 +6,7 @@ from ledgerx_legal.engine.deadlines import Calendar, Rule
 from ledgerx_legal.engine.billing import price_hours
 from ledgerx_legal.engine.inputs import can_confirm
 from ledgerx_legal.engine.review import REVIEWED
+from ledgerx_legal.engine.trust import DEPOSIT, FEE_TRANSFER, WITHDRAWAL, check_deposit, check_fee_transfer, check_withdrawal
 from ledgerx_legal.utils.locking import need_status
 
 WEEKDAY_FIELDS = ("weekend_mon", "weekend_tue", "weekend_wed", "weekend_thu", "weekend_fri", "weekend_sat", "weekend_sun")
@@ -125,3 +126,33 @@ def invoice_matter_time(matter):
 	for e in expenses:
 		frappe.db.set_value("Legal Expense", e.name, {"invoiced": 1, "sales_invoice": inv.name})
 	return inv.name
+
+
+@frappe.whitelist(methods=["POST"])
+def post_trust_transaction(name):
+	"""Post a Draft trust transaction: re-check the balance under a lock, create the Journal Entry, mark it Posted."""
+	from ledgerx_legal.utils import trust_accounts as ta_utils
+
+	frappe.only_for(("Legal Admin", "Legal Accountant"))
+	txn = frappe.get_doc("Legal Trust Transaction", name)
+	txn.check_permission("write")
+	need_status(txn, "Draft", message=_("The transaction is {0}"))  # locks this transaction row; a second click stops here
+	# lock the client's trust account so two postings cannot both spend the same balance
+	frappe.db.get_value("Legal Trust Account", txn.trust_account, "name", for_update=True)
+	ta = frappe.get_doc("Legal Trust Account", txn.trust_account)
+	balance = ta_utils.trust_balance(ta.name)
+	try:
+		if txn.kind == DEPOSIT:
+			check_deposit(txn.amount)
+		elif txn.kind == WITHDRAWAL:
+			check_withdrawal(balance, txn.amount)
+		else:
+			check_fee_transfer(balance, txn.amount, ta_utils.invoice_outstanding(txn, ta))
+	except ValueError as e:
+		frappe.throw(_(str(e)))
+	je = ta_utils.make_journal_entry(txn, ta)
+	txn.flags.from_api = True
+	txn.status, txn.journal_entry = "Posted", je
+	txn.save(ignore_permissions=True)
+	ta.refresh_balance()
+	return je

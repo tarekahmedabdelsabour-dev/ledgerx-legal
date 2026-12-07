@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 06:45:55.491705",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "client",
+  "company",
+  "column_break_1",
+  "balance",
+  "section_break_2",
+  "account",
+  "column_break_2",
+  "bank_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Trust Account"
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Legal Party",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "balance",
+   "fieldtype": "Currency",
+   "label": "Balance",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 1,
+   "description": "Deposits less withdrawals and transfers to fees. Recalculated from posted transactions every time."
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Accounting"
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Client Trust Account (Liability)",
+   "options": "Account",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Created for this client under Client Trust Funds. Client money never mixes with the firm's."
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account (optional)",
+   "options": "Account",
+   "description": "The bank account that holds this client's money. Leave empty to use the company's default bank or cash account."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 06:45:55.491705",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Trust Account",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:TRU-{#####}",
+ "title_field": "client",
+ "search_fields": "client,company",
+ "icon": "fa fa-lock",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

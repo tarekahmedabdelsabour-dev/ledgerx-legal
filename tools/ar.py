@@ -83,3 +83,32 @@ AR.update({
 	"You are not allowed to invoice this matter": "غير مسموح لك بفوترة هذه القضية",
 	"Matter": "القضية", "Date": "التاريخ",
 })
+AR.update({
+	"Legal Trust Account": "حساب أمانات موكل", "Legal Trust Transaction": "حركة أمانات", "Trust Account": "حساب الأمانات",
+	"Balance": "الرصيد", "Client Trust Account (Liability)": "حساب أمانة الموكل (التزام)",
+	"Deposits less withdrawals and transfers to fees. Recalculated from posted transactions every time.":
+		"الإيداعات مطروحاً منها السحوبات والتحويلات للأتعاب. يُعاد حسابه من الحركات المرحّلة في كل مرة.",
+	"Created for this client under Client Trust Funds. Client money never mixes with the firm's.":
+		"يُنشأ لهذا الموكل تحت أمانات العملاء. أموال الموكل لا تختلط بأموال المكتب.",
+	"Bank Account (optional)": "الحساب البنكي (اختياري)",
+	"The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.":
+		"الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.",
+	"Transaction": "الحركة", "Trust Account": "حساب الأمانات", "Kind": "النوع", "Deposit": "إيداع", "Withdrawal": "سحب",
+	"Transfer to fees": "تحويل للأتعاب", "Posting Date": "تاريخ الترحيل", "Draft": "مسودة", "Posted": "مرحّلة",
+	"The invoice this fee transfer pays. It cannot be more than the amount still due.":
+		"الفاتورة التي يسددها هذا التحويل. لا يمكن أن يزيد عن المتبقي منها.",
+	"Details": "التفاصيل", "Reason": "السبب", "Journal Entry": "قيد يومية", "Company": "الشركة",
+	"Client Trust Funds": "أمانات العملاء", "Trust - {0}": "أمانة - {0}",
+	"The amount must be above zero": "يجب أن يكون المبلغ أكبر من صفر",
+	"The withdrawal is more than the client's trust balance": "المبلغ المسحوب أكبر من رصيد أمانة الموكل",
+	"The transfer is more than the amount still due on the invoice": "المبلغ المحوّل أكبر من المتبقي على الفاتورة",
+	"The transaction is {0}": "حالة الحركة: {0}",
+	"This client already has a trust account for this company": "لهذا الموكل حساب أمانات بالفعل في هذه الشركة",
+	"A posted transaction cannot be changed or deleted": "لا يمكن تعديل أو حذف حركة مرحّلة",
+	"Set a default bank or cash account on the company, or choose a bank account on the trust account": "حدد حساباً بنكياً أو نقدياً افتراضياً للشركة أو اختر حساباً بنكياً في حساب الأمانات",
+	"The invoice must be submitted and belong to this client": "يجب أن تكون الفاتورة معتمدة ومخصصة لهذا الموكل",
+	"The company has no default receivable account": "الشركة ليس لها حساب مدينين افتراضي",
+	"Trust deposit": "إيداع أمانة", "Trust withdrawal": "سحب أمانة", "Trust transfer to fees": "تحويل أمانة للأتعاب",
+	"You are not allowed to post trust transactions": "غير مسموح لك بترحيل حركات الأمانات",
+})
+AR.update({"Accounting": "المحاسبة"})

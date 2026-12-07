@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 06:42:03.774516",
+ "creation": "2026-12-07 06:45:55.491705",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -82,7 +82,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-07 06:42:03.774516",
+ "modified": "2026-12-07 06:45:55.491705",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Fee Agreement",

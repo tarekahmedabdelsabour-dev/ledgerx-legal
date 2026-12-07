@@ -1,3 +1,5 @@
+A posted transaction cannot be changed or deleted,لا يمكن تعديل أو حذف حركة مرحّلة
+Accounting,المحاسبة
 Active,ساري
 Address,العنوان
 Administrative,إداري
@@ -7,6 +9,8 @@ Appeal,استئناف
 Appeal and cassation periods count from this date. Deadlines are proposed from it.,تُحسب مواعيد الاستئناف والنقض من هذا التاريخ، وتُقترح المواعيد بناءً عليه.
 Appealed,تم الاستئناف
 Arbitration,تحكيم
+Balance,الرصيد
+Bank Account (optional),الحساب البنكي (اختياري)
 Billable,قابل للفوترة
 Billed Fees,الأتعاب المفوترة
 Calendar,التقويم
@@ -17,10 +21,12 @@ Cassation,نقض
 Circuit,الدائرة
 Civil,مدني
 Client,موكل
+Client Trust Account (Liability),حساب أمانة الموكل (التزام)
+Client Trust Funds,أمانات العملاء
 Closed,مغلقة
 Commercial,تجاري
 Commercial Register,السجل التجاري
-Company,شركة
+Company,الشركة
 Confirmation,التأكيد
 Confirmed,مؤكد
 Confirmed By,أكده
@@ -33,6 +39,7 @@ Country,الدولة
 Court,المحكمة
 Court Case,دعوى قضائية
 Created automatically for clients so invoices and payments go through accounting.,يُنشأ تلقائياً للموكلين لتمر الفواتير والمدفوعات عبر المحاسبة.
+Created for this client under Client Trust Funds. Client money never mixes with the firm's.,يُنشأ لهذا الموكل تحت أمانات العملاء. أموال الموكل لا تختلط بأموال المكتب.
 Criminal,جنائي
 Currency,العملة
 Customer,العميل
@@ -40,9 +47,13 @@ Date,التاريخ
 Deadline,الميعاد
 Deadline due on {0}: {1},ميعاد يستحق في {0}: {1}
 Default Jurisdiction,الاختصاص الافتراضي
+Deposit,إيداع
+Deposits less withdrawals and transfers to fees. Recalculated from posted transactions every time.,الإيداعات مطروحاً منها السحوبات والتحويلات للأتعاب. يُعاد حسابه من الحركات المرحّلة في كل مرة.
 Description,الوصف
+Details,التفاصيل
 Do Not Count the Start Day,عدم احتساب يوم البداية
 Done,تم
+Draft,مسودة
 Due Date,تاريخ الاستحقاق
 Email,البريد الإلكتروني
 Ended,منتهٍ
@@ -67,6 +78,7 @@ Hours must be above zero and the rate cannot be negative,يجب أن تكون ا
 How this date was reached,كيف تم الوصول لهذا التاريخ
 "If the last day is a weekend or holiday, the deadline moves to the next working day.",إذا وقع آخر يوم في عطلة أسبوعية أو إجازة رسمية ينتقل الميعاد لأول يوم عمل.
 Invoiced,تمت فوترته
+Journal Entry,قيد يومية
 Judgment,الحكم
 Judgment Date,تاريخ الحكم
 Judgment issued,صدر الحكم
@@ -97,6 +109,8 @@ Legal Practice,المحاماة
 Legal Recess,عطلة قضائية
 Legal Services,خدمات قانونية
 Legal Source and Notes,المصدر القانوني وملاحظات
+Legal Trust Account,حساب أمانات موكل
+Legal Trust Transaction,حركة أمانات
 Level,الدرجة
 Margin,الهامش
 Matter,القضية
@@ -125,9 +139,12 @@ Party Name,اسم الطرف
 Party Type,نوع الطرف
 Period,المدة
 Phone,الهاتف
+Posted,مرحّلة
+Posting Date,تاريخ الترحيل
 Practice Area,مجال القضية
 Proposed,مقترح
 Real Estate,عقاري
+Reason,السبب
 Receipt,الإيصال
 Related,ذو صلة
 Result,القرار
@@ -143,30 +160,49 @@ Rule Name,اسم القاعدة
 Rule {0} does not exist,القاعدة {0} غير موجودة
 Sales Invoice,فاتورة مبيعات
 Saturday,السبت
+"Set a default bank or cash account on the company, or choose a bank account on the trust account",حدد حساباً بنكياً أو نقدياً افتراضياً للشركة أو اختر حساباً بنكياً في حساب الأمانات
 Start Date,تاريخ البداية
 Status,الحالة
 Success fee,نسبة نجاح
 Sunday,الأحد
 Team,الفريق
 Terms,الشروط
+The amount must be above zero,يجب أن يكون المبلغ أكبر من صفر
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
+The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.,الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.
+The company has no default receivable account,الشركة ليس لها حساب مدينين افتراضي
 The deadline is {0},حالة الميعاد: {0}
+The invoice must be submitted and belong to this client,يجب أن تكون الفاتورة معتمدة ومخصصة لهذا الموكل
+The invoice this fee transfer pays. It cannot be more than the amount still due.,الفاتورة التي يسددها هذا التحويل. لا يمكن أن يزيد عن المتبقي منها.
 The judgment or notification date the period counts from.,تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.
 The matter is {0},حالة القضية: {0}
 "The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.",القاعدة {0} لم يراجعها محامٍ بعد، لذلك لا يمكن تأكيد هذا الميعاد حالياً.
+The transaction is {0},حالة الحركة: {0}
+The transfer is more than the amount still due on the invoice,المبلغ المحوّل أكبر من المتبقي على الفاتورة
+The withdrawal is more than the client's trust balance,المبلغ المسحوب أكبر من رصيد أمانة الموكل
 There are no billable hours to invoice,لا توجد ساعات قابلة للفوترة
+This client already has a trust account for this company,لهذا الموكل حساب أمانات بالفعل في هذه الشركة
 This rule is already reviewed,هذه القاعدة تمت مراجعتها بالفعل
 Thursday,الخميس
 Title,العنوان
 To,إلى
+Transaction,الحركة
+Transfer to fees,تحويل للأتعاب
+Trust - {0},أمانة - {0}
+Trust Account,حساب الأمانات
+Trust deposit,إيداع أمانة
+Trust transfer to fees,تحويل أمانة للأتعاب
+Trust withdrawal,سحب أمانة
 Tuesday,الثلاثاء
 Unit,الوحدة
 Used when a matter does not name another jurisdiction. Only one can be the default.,يُستخدم عندما لا تحدد القضية اختصاصاً آخر. يمكن أن يكون اختصاص واحد فقط هو الافتراضي.
 User,المستخدم
 Wednesday,الأربعاء
 Weekend,العطلة الأسبوعية
+Withdrawal,سحب
 Witness,شاهد
 You are not allowed to invoice this matter,غير مسموح لك بفوترة هذه القضية
+You are not allowed to post trust transactions,غير مسموح لك بترحيل حركات الأمانات
 days,أيام
 extend_to_end,التمديد لنهاية العطلة
 extend_to_end: a deadline that falls inside the recess moves to the day after it ends.,التمديد لنهاية العطلة: الميعاد الذي يقع داخل العطلة القضائية ينتقل لليوم التالي لانتهائها.

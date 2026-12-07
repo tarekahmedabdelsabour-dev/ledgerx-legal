@@ -75,6 +75,9 @@ PERMS = {
 	# working records: lawyers and staff create/edit, the accountant reads, only Legal Admin deletes
 	"practice": [("Legal Admin", "cr_w_d_exp_rep_prt_eml_shr"), ("System Manager", "cr_w_d_exp_rep_prt_eml_shr"),
 		("Legal Lawyer", "r_w_cr_exp_rep_prt_eml_shr"), ("Legal Staff", "r_w_cr_rep_prt"), ("Legal Accountant", "r_rep_prt")],
+	# client money: the accountant works it, lawyers only look, nobody but Legal Admin deletes (posted rows can never be deleted)
+	"trust": [("Legal Admin", "cr_w_d_exp_rep_prt"), ("System Manager", "cr_w_d_exp_rep_prt"),
+		("Legal Accountant", "r_w_cr_rep_prt"), ("Legal Lawyer", "r_rep")],
 	"settings": [("Legal Admin", "r_w"), ("System Manager", "r_w")] + [(r, "r") for r in ALL_ROLES],
 	"log": [("Legal Admin", "r_exp_rep_prt"), ("System Manager", "r_exp_rep_prt")],
 	"child": [],
