@@ -150,7 +150,7 @@ DOCTYPES.append(dict(
 	search_fields="case_number,court,matter", perms="practice",
 	fields=[
 		S("Case"),
-		F("matter", "Link", "Matter", options="Legal Matter", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("matter", "Link", "Matter", options="Legal Matter", reqd=1, in_list_view=1, in_standard_filter=1, set_only_once=1),
 		F("level", "Select", "Level", reqd=1, in_list_view=1, default="First instance", options="First instance\nAppeal\nCassation"),
 		F("status", "Select", "Status", reqd=1, in_list_view=1, default="Open", options="Open\nJudgment issued\nAppealed\nClosed"),
 		C(),
@@ -188,6 +188,7 @@ DOCTYPES.append(dict(
 		F("court_case", "Link", "Court Case", options="Court Case", reqd=1, in_list_view=1),
 		F("matter", "Link", "Matter", options="Legal Matter", fetch_from="court_case.matter", read_only=1, in_standard_filter=1),
 		F("rule", "Link", "Rule", options="Legal Deadline Rule", reqd=1, in_list_view=1),
+		F("rule_review_status", "Data", "Rule Review Status", fetch_from="rule.review_status", read_only=1, in_list_view=1),
 		C(),
 		F("start_date", "Date", "Start Date", reqd=1, description="The judgment or notification date the period counts from."),
 		F("due_date", "Date", "Due Date", read_only=1, in_list_view=1, no_copy=1),

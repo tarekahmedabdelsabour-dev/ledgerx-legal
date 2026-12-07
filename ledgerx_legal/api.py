@@ -4,6 +4,7 @@ from frappe import _
 
 from ledgerx_legal.engine.deadlines import Calendar, Rule
 from ledgerx_legal.engine.billing import price_hours
+from ledgerx_legal.engine.deadlines import compute_deadline
 from ledgerx_legal.engine.inputs import can_confirm
 from ledgerx_legal.engine.review import REVIEWED
 from ledgerx_legal.engine.trust import DEPOSIT, FEE_TRANSFER, WITHDRAWAL, check_deposit, check_fee_transfer, check_withdrawal
@@ -55,17 +56,49 @@ def propose_deadline(court_case, rule, start_date):
 
 @frappe.whitelist(methods=["POST"])
 def confirm_deadline(name):
-	"""Confirm a proposed deadline. Refused while its rule is not reviewed by a lawyer."""
+	"""Confirm a proposed deadline. Refused while its rule is not reviewed, or if the rule or calendar changed since."""
+	frappe.only_for(("Legal Lawyer", "Legal Admin"))
 	doc = frappe.get_doc("Legal Deadline", name)
 	doc.check_permission("write")
 	need_status(doc, "Proposed", message=_("The deadline is {0}"))
 	review = frappe.db.get_value("Legal Deadline Rule", doc.rule, "review_status", for_update=True)
 	if not can_confirm(review):
 		frappe.throw(_("The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.").format(doc.rule))
+	# the rule, holidays or weekend may have changed since the proposal: certify only a date that still comes out the same
+	rule, cal = rule_and_calendar(doc.rule)
+	try:
+		fresh = compute_deadline(frappe.utils.getdate(doc.start_date), rule, cal)
+	except ValueError as e:
+		frappe.throw(_(str(e)))
+	if fresh.due != frappe.utils.getdate(doc.due_date):
+		frappe.throw(_("The rule or calendar changed since this deadline was proposed (it now comes to {0}). Recalculate it first.").format(fresh.due))
 	doc.flags.from_api = True
 	doc.status, doc.confirmed_by, doc.confirmed_on = "Confirmed", frappe.session.user, frappe.utils.today()
 	doc.save()
 	return doc.name
+
+
+def _close_deadline(name, new_status):
+	frappe.only_for(("Legal Lawyer", "Legal Admin", "Legal Staff"))
+	doc = frappe.get_doc("Legal Deadline", name)
+	doc.check_permission("write")
+	need_status(doc, "Confirmed", message=_("The deadline is {0}"))
+	doc.flags.from_api = True
+	doc.status = new_status
+	doc.save()
+	return doc.name
+
+
+@frappe.whitelist(methods=["POST"])
+def complete_deadline(name):
+	"""The action required by a confirmed deadline was done: stops the reminders."""
+	return _close_deadline(name, "Done")
+
+
+@frappe.whitelist(methods=["POST"])
+def mark_deadline_missed(name):
+	"""A confirmed deadline passed without the action being done."""
+	return _close_deadline(name, "Missed")
 
 
 def _ensure_service_item(name, label):
@@ -93,11 +126,13 @@ def invoice_matter_time(matter):
 		   where td.legal_matter = %s and td.is_billable = 1 and ifnull(td.sales_invoice, '') = '' and ts.docstatus = 1
 		     and not exists (select 1 from `tabSales Invoice Timesheet` sit join `tabSales Invoice` si on si.name = sit.parent
 		                     where sit.timesheet_detail = td.name and si.docstatus < 2)
-		   order by td.from_time""",
+		   order by td.from_time for update""",
 		(matter,), as_dict=True,
 	)
-	expenses = frappe.get_all("Legal Expense", filters={"matter": matter, "billable": 1, "invoiced": 0},
-	                          fields=["name", "amount"])
+	expenses = frappe.db.sql(
+		"select name, amount from `tabLegal Expense` where matter = %s and billable = 1 and invoiced = 0 for update",
+		(matter,), as_dict=True,
+	)
 	if not rows and not expenses:
 		frappe.throw(_("Nothing to invoice for matter {0}").format(matter))
 	if rows and not (agreement and agreement.rate):
@@ -192,6 +227,7 @@ def export_matter(matter):
 	"""Everything the firm holds about one matter, as JSON, for the client or an auditor. Honors the user's read permission."""
 	m = frappe.get_doc("Legal Matter", matter)
 	m.check_permission("read")
+	frappe.has_permission("Legal Matter", "export", throw=True)
 	cases = frappe.get_list("Court Case", filters={"matter": matter}, fields=["*"])
 	out = {
 		"matter": m.as_dict(),

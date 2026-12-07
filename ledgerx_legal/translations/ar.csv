@@ -1,3 +1,4 @@
+A deadline cannot be moved to another case,لا يمكن نقل الميعاد إلى دعوى أخرى
 A posted transaction cannot be changed or deleted,لا يمكن تعديل أو حذف حركة مرحّلة
 Accessed At,وقت الاطلاع
 Accounting,المحاسبة
@@ -30,6 +31,7 @@ Closed,مغلقة
 Commercial,تجاري
 Commercial Register,السجل التجاري
 Company,الشركة
+Complete Deadline,تم تنفيذ الميعاد
 Confirm Deadline,تأكيد الميعاد
 Confirmation,التأكيد
 Confirmed,مؤكد
@@ -124,6 +126,7 @@ Legal Trust Account,حساب أمانات موكل
 Legal Trust Transaction,حركة أمانات
 Level,الدرجة
 Margin,الهامش
+Mark as Missed,تأشير كفائت
 Mark as Reviewed,تأشير كمُراجَعة
 Matter,القضية
 Matter Profitability,ربحية القضايا
@@ -149,6 +152,7 @@ Opened On,تاريخ الفتح
 Opponent,خصم
 Other,أخرى
 Outcome,نتيجة الجلسة
+"PROPOSED, rule not reviewed: do not rely on this date",مقترح، والقاعدة لم تُراجع: لا تعتمد على هذا التاريخ
 Party,الطرف
 Party Name,اسم الطرف
 Party Type,نوع الطرف
@@ -159,6 +163,7 @@ Posted,مرحّلة
 Posting Date,تاريخ الترحيل
 Practice Area,مجال القضية
 Proposed,مقترح
+"RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT",القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه
 Real Estate,عقاري
 Reason,السبب
 Receipt,الإيصال
@@ -174,6 +179,7 @@ Reviewed On,تاريخ المراجعة
 Role,الدور
 Rule,القاعدة
 Rule Name,اسم القاعدة
+Rule Review Status,حالة مراجعة القاعدة
 Rule {0} does not exist,القاعدة {0} غير موجودة
 Sales Invoice,فاتورة مبيعات
 Saturday,السبت
@@ -192,6 +198,7 @@ The company has no 'Current Liabilities' account group,الشركة ليس له�
 The company has no default receivable account,الشركة ليس لها حساب مدينين افتراضي
 The deadline is {0},حالة الميعاد: {0}
 The document is {0},حالة المستند: {0}
+The invoice currency must be the company currency,يجب أن تكون عملة الفاتورة هي عملة الشركة
 The invoice must be submitted and belong to this client,يجب أن تكون الفاتورة معتمدة ومخصصة لهذا الموكل
 The invoice this fee transfer pays. It cannot be more than the amount still due.,الفاتورة التي يسددها هذا التحويل. لا يمكن أن يزيد عن المتبقي منها.
 The judgment or notification date the period counts from.,تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.
@@ -200,6 +207,7 @@ The matter is {0},حالة القضية: {0}
 The period must be at least 1,يجب ألا تقل المدة عن 1
 "The rule changed, so it must be reviewed again.",تغيرت القاعدة، لذلك يجب مراجعتها مرة أخرى.
 The rule must count at least 1 day/month/year,يجب أن تحسب القاعدة يوماً أو شهراً أو سنة على الأقل
+The rule or calendar changed since this deadline was proposed (it now comes to {0}). Recalculate it first.,تغيّرت القاعدة أو التقويم منذ اقتراح هذا الميعاد (أصبح الآن {0}). أعد حسابه أولاً.
 "The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.",القاعدة {0} لم يراجعها محامٍ بعد، لذلك لا يمكن تأكيد هذا الميعاد حالياً.
 The transaction is {0},حالة الحركة: {0}
 The transfer is more than the amount still due on the invoice,المبلغ المحوّل أكبر من المتبقي على الفاتورة
@@ -207,6 +215,7 @@ The withdrawal is more than the client's trust balance,المبلغ المسحو
 There are no billable hours to invoice,لا توجد ساعات قابلة للفوترة
 This client already has a trust account for this company,لهذا الموكل حساب أمانات بالفعل في هذه الشركة
 This document type is not logged,هذا النوع من المستندات غير مسجل في السجل
+This entry belongs to a posted trust transaction. Correct it with an opposite trust transaction.,هذا القيد تابع لحركة أمانات مرحّلة. صحّحه بحركة أمانات عكسية.
 This rule is already reviewed,هذه القاعدة تمت مراجعتها بالفعل
 Thursday,الخميس
 Title,العنوان

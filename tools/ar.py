@@ -141,3 +141,13 @@ AR.update({
 	"Invoice Time and Expenses": "فوترة الوقت والمصروفات", "Export Matter": "تصدير القضية", "Actions": "إجراءات",
 	"Confirm Deadline": "تأكيد الميعاد", "Mark as Reviewed": "تأشير كمُراجَعة", "Post Transaction": "ترحيل الحركة",
 })
+AR.update({
+	"Rule Review Status": "حالة مراجعة القاعدة",
+	"The invoice currency must be the company currency": "يجب أن تكون عملة الفاتورة هي عملة الشركة",
+	"This entry belongs to a posted trust transaction. Correct it with an opposite trust transaction.": "هذا القيد تابع لحركة أمانات مرحّلة. صحّحه بحركة أمانات عكسية.",
+	"The rule or calendar changed since this deadline was proposed (it now comes to {0}). Recalculate it first.": "تغيّرت القاعدة أو التقويم منذ اقتراح هذا الميعاد (أصبح الآن {0}). أعد حسابه أولاً.",
+	"A deadline cannot be moved to another case": "لا يمكن نقل الميعاد إلى دعوى أخرى",
+	"PROPOSED, rule not reviewed: do not rely on this date": "مقترح، والقاعدة لم تُراجع: لا تعتمد على هذا التاريخ",
+	"Complete Deadline": "تم تنفيذ الميعاد", "Mark as Missed": "تأشير كفائت",
+	"RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT": "القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه",
+})

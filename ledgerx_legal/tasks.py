@@ -14,7 +14,7 @@ def remind_due_deadlines():
 	limit = frappe.utils.add_days(today, WINDOW_DAYS)
 	rows = frappe.get_all(
 		"Legal Deadline", filters={"status": ["in", ["Proposed", "Confirmed"]], "due_date": ["between", [today, limit]]},
-		fields=["name", "matter", "due_date", "court_case"],
+		fields=["name", "matter", "due_date", "court_case", "status", "rule_review_status as review"],
 	)
 	for r in rows:
 		if not r.matter:
@@ -23,7 +23,11 @@ def remind_due_deadlines():
 		for user in users:
 			if frappe.db.exists("ToDo", {"reference_type": "Legal Deadline", "reference_name": r.name, "allocated_to": user, "status": "Open"}):
 				continue
-			frappe.get_doc({
-				"doctype": "ToDo", "allocated_to": user, "reference_type": "Legal Deadline", "reference_name": r.name,
-				"date": r.due_date, "description": _("Deadline due on {0}: {1}").format(r.due_date, r.court_case),
-			}).insert(ignore_permissions=True)
+			caveat = "" if r.status == "Confirmed" and r.review == "Reviewed" else _("PROPOSED, rule not reviewed: do not rely on this date") + " - "
+			try:
+				frappe.get_doc({
+					"doctype": "ToDo", "allocated_to": user, "reference_type": "Legal Deadline", "reference_name": r.name,
+					"date": r.due_date, "description": caveat + _("Deadline due on {0}: {1}").format(r.due_date, r.court_case),
+				}).insert(ignore_permissions=True)
+			except Exception:  # one bad user must not stop everyone else's reminders
+				frappe.log_error(title="ledgerx_legal reminder failed")

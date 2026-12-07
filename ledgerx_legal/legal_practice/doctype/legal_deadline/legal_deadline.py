@@ -14,9 +14,11 @@ class LegalDeadline(Document):
 			self.status, self.confirmed_by, self.confirmed_on = "Proposed", None, None
 			self.calculate()
 			return
-		stored = frappe.db.get_value(self.doctype, self.name, list(PROTECTED) + ["rule", "start_date"], as_dict=True)
+		stored = frappe.db.get_value(self.doctype, self.name, list(PROTECTED) + ["rule", "start_date", "court_case"], as_dict=True)
 		if self.flags.get("from_api"):
 			return
+		if stored.court_case != self.court_case:
+			frappe.throw(_("A deadline cannot be moved to another case"))
 		# status and the computed date change only through the API methods, whatever a client sends
 		if stored.rule != self.rule or str(stored.start_date) != str(self.start_date):
 			if stored.status != "Proposed":

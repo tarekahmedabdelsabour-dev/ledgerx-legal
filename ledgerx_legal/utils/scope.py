@@ -5,7 +5,8 @@ The SQL builders are pure (user and roles are passed in) so they can be tested w
 """
 
 SEE_ALL = {"Legal Admin", "System Manager"}
-SCOPED = {"Legal Matter": "name", "Court Case": "matter", "Legal Hearing": "matter", "Legal Deadline": "matter"}
+SCOPED = {"Legal Matter": "name", "Court Case": "matter", "Legal Hearing": "matter", "Legal Deadline": "matter",
+          "Legal Fee Agreement": "matter", "Legal Expense": "matter"}
 
 
 def _escape(value):
@@ -54,6 +55,8 @@ cond_legal_matter = _make_conditions("Legal Matter")
 cond_court_case = _make_conditions("Court Case")
 cond_legal_hearing = _make_conditions("Legal Hearing")
 cond_legal_deadline = _make_conditions("Legal Deadline")
+cond_legal_fee_agreement = _make_conditions("Legal Fee Agreement")
+cond_legal_expense = _make_conditions("Legal Expense")
 
 
 def matter_allowed(matter, user, roles):
@@ -68,11 +71,32 @@ def matter_allowed(matter, user, roles):
 	return bool(frappe.db.exists("Legal Matter Team", {"parent": matter, "parenttype": "Legal Matter", "user": user}))
 
 
+def matters_of(doc, get_value):
+	"""Every matter a document touches: the one stored in the database (resolved through its Court Case when it has
+	one) AND the one in the copy the client sent, so a forged `matter` cannot move a record out of its scope."""
+	found = set()
+	if doc.doctype == "Legal Matter":
+		return {doc.name} if doc.get("name") else set()
+	case = doc.get("court_case")
+	if case:
+		found.add(get_value("Court Case", case, "matter"))
+	if doc.get("name") and not doc.get("__islocal"):
+		stored = get_value(doc.doctype, doc.name, "matter")
+		found.add(stored)
+	if doc.get("matter"):
+		found.add(doc.get("matter"))
+	found.discard(None)
+	return found
+
+
 def has_permission(doc, user=None, permission_type=None, **kwargs):
 	import frappe
 
 	user = user or frappe.session.user
-	matter = doc.name if doc.doctype == "Legal Matter" else doc.get("matter")
 	if doc.doctype == "Legal Matter" and doc.is_new():
 		return True  # creating: the creator becomes Lead in validate
-	return matter_allowed(matter, user, frappe.get_roles(user))
+	roles = frappe.get_roles(user)
+	if sees_all(user, roles):
+		return True
+	matters = matters_of(doc, frappe.db.get_value)
+	return all(matter_allowed(m, user, roles) for m in matters)

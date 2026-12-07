@@ -9,7 +9,7 @@ GROUP = "Client Trust Funds"
 
 def _group_account(company):
 	"""The parent group is created on first use for a company, never at install."""
-	name = frappe.db.get_value("Account", {"company": company, "account_name": _(GROUP), "is_group": 1})
+	name = frappe.db.get_value("Account", {"company": company, "account_name": ["in", [GROUP, _(GROUP)]], "is_group": 1})
 	if name:
 		return name
 	root = frappe.db.get_value("Account", {"company": company, "account_name": "Current Liabilities", "is_group": 1})
@@ -33,8 +33,12 @@ def ensure_ledger_account(trust_account):
 
 
 def trust_balance(trust_account):
+	# a locking read ("for update") sees the latest committed rows, not the snapshot taken before we waited for the lock;
+	# a transaction whose Journal Entry was cancelled in the books no longer counts
 	rows = frappe.db.sql(
-		"select kind, amount from `tabLegal Trust Transaction` where trust_account = %s and status = 'Posted'",
+		"""select t.kind, t.amount from `tabLegal Trust Transaction` t
+		   join `tabJournal Entry` je on je.name = t.journal_entry
+		   where t.trust_account = %s and t.status = 'Posted' and je.docstatus = 1 for update""",
 		(trust_account,),
 	)
 	return balance_of([(k, float(a)) for k, a in rows])
@@ -51,10 +55,14 @@ def cash_side(ta):
 
 
 def invoice_outstanding(txn, ta):
-	inv = frappe.db.get_value("Sales Invoice", txn.invoice, ["docstatus", "customer", "outstanding_amount"], as_dict=True)
+	inv = frappe.db.get_value("Sales Invoice", txn.invoice, ["docstatus", "customer", "outstanding_amount", "debit_to", "currency", "company"],
+	                          as_dict=True, for_update=True)
 	customer = frappe.db.get_value("Legal Party", ta.client, "customer")
-	if not inv or inv.docstatus != 1 or inv.customer != customer:
+	if not inv or inv.docstatus != 1 or inv.customer != customer or inv.company != ta.company:
 		frappe.throw(_("The invoice must be submitted and belong to this client"))
+	if inv.currency != frappe.get_cached_value("Company", ta.company, "default_currency"):
+		frappe.throw(_("The invoice currency must be the company currency"))
+	txn.flags.debit_to = inv.debit_to
 	return float(inv.outstanding_amount)
 
 
@@ -69,7 +77,7 @@ def make_journal_entry(txn, ta):
 		lines = [{"account": liability, "debit_in_account_currency": amount}, {"account": cash, "credit_in_account_currency": amount}]
 		remark = _("Trust withdrawal")
 	else:
-		receivable = frappe.db.get_value("Company", ta.company, "default_receivable_account")
+		receivable = txn.flags.get("debit_to") or frappe.db.get_value("Sales Invoice", txn.invoice, "debit_to")
 		if not receivable:
 			frappe.throw(_("The company has no default receivable account"))
 		customer = frappe.db.get_value("Legal Party", ta.client, "customer")
@@ -84,3 +92,9 @@ def make_journal_entry(txn, ta):
 	je.insert(ignore_permissions=True)
 	je.submit()
 	return je.name
+
+
+def block_cancel_of_trust_entry(doc, method=None):
+	"""A trust Journal Entry is corrected with an opposite trust transaction, not cancelled behind the module's back."""
+	if frappe.db.exists("Legal Trust Transaction", {"journal_entry": doc.name, "status": "Posted"}):
+		frappe.throw(_("This entry belongs to a posted trust transaction. Correct it with an opposite trust transaction."))
