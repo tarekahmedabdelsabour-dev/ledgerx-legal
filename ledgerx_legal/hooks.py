@@ -34,3 +34,5 @@ has_permission = {
 	"Court Case": "ledgerx_legal.utils.scope.has_permission",
 	"Legal Hearing": "ledgerx_legal.utils.scope.has_permission",
 }
+
+scheduler_events = {"daily": ["ledgerx_legal.tasks.daily"]}

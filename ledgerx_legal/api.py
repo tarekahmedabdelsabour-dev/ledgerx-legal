@@ -3,7 +3,9 @@ import frappe
 from frappe import _
 
 from ledgerx_legal.engine.deadlines import Calendar, Rule
+from ledgerx_legal.engine.inputs import can_confirm
 from ledgerx_legal.engine.review import REVIEWED
+from ledgerx_legal.utils.locking import need_status
 
 WEEKDAY_FIELDS = ("weekend_mon", "weekend_tue", "weekend_wed", "weekend_thu", "weekend_fri", "weekend_sat", "weekend_sun")
 
@@ -36,3 +38,29 @@ def mark_rule_reviewed(rule):
 	frappe.db.set_value("Legal Deadline Rule", rule, {
 		"review_status": REVIEWED, "reviewed_by": frappe.session.user, "reviewed_on": frappe.utils.today(),
 	})
+
+
+@frappe.whitelist(methods=["POST"])
+def propose_deadline(court_case, rule, start_date):
+	"""Compute a deadline from a rule. It is only a proposal until a lawyer confirms it."""
+	if not frappe.has_permission("Legal Deadline", "create"):
+		frappe.throw(_("You are not allowed to create deadlines"), frappe.PermissionError)
+	frappe.has_permission("Court Case", "read", court_case, throw=True)
+	doc = frappe.get_doc({"doctype": "Legal Deadline", "court_case": court_case, "rule": rule, "start_date": start_date})
+	doc.insert()  # validate computes the date; an invalid or already-passed deadline is rejected there
+	return doc.name
+
+
+@frappe.whitelist(methods=["POST"])
+def confirm_deadline(name):
+	"""Confirm a proposed deadline. Refused while its rule is not reviewed by a lawyer."""
+	doc = frappe.get_doc("Legal Deadline", name)
+	doc.check_permission("write")
+	need_status(doc, "Proposed", message=_("The deadline is {0}"))
+	review = frappe.db.get_value("Legal Deadline Rule", doc.rule, "review_status", for_update=True)
+	if not can_confirm(review):
+		frappe.throw(_("The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.").format(doc.rule))
+	doc.flags.from_api = True
+	doc.status, doc.confirmed_by, doc.confirmed_on = "Confirmed", frappe.session.user, frappe.utils.today()
+	doc.save()
+	return doc.name

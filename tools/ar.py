@@ -54,3 +54,14 @@ AR.update({
 	"Appeal and cassation periods count from this date. Deadlines are proposed from it.":
 		"تُحسب مواعيد الاستئناف والنقض من هذا التاريخ، وتُقترح المواعيد بناءً عليه.",
 })
+AR.update({
+	"Legal Deadline": "ميعاد قانوني", "Deadline": "الميعاد", "Rule": "القاعدة", "Start Date": "تاريخ البداية",
+	"The judgment or notification date the period counts from.": "تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.",
+	"Due Date": "تاريخ الاستحقاق", "Proposed": "مقترح", "Confirmed": "مؤكد", "Missed": "فات", "Done": "تم",
+	"How this date was reached": "كيف تم الوصول لهذا التاريخ", "Explanation": "الشرح",
+	"Confirmation": "التأكيد", "Confirmed By": "أكده", "Confirmed On": "تاريخ التأكيد",
+	"The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.":
+		"القاعدة {0} لم يراجعها محامٍ بعد، لذلك لا يمكن تأكيد هذا الميعاد حالياً.",
+	"The deadline is {0}": "حالة الميعاد: {0}",
+	"Deadline due on {0}: {1}": "ميعاد يستحق في {0}: {1}",
+})

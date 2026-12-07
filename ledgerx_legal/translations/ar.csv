@@ -16,6 +16,10 @@ Closed,مغلقة
 Commercial,تجاري
 Commercial Register,السجل التجاري
 Company,شركة
+Confirmation,التأكيد
+Confirmed,مؤكد
+Confirmed By,أكده
+Confirmed On,تاريخ التأكيد
 Contact,بيانات الاتصال
 Corporate,شركات
 Counting,الحساب
@@ -26,10 +30,15 @@ Created automatically for clients so invoices and payments go through accounting
 Criminal,جنائي
 Customer,العميل
 Date,التاريخ
+Deadline,الميعاد
+Deadline due on {0}: {1},ميعاد يستحق في {0}: {1}
 Default Jurisdiction,الاختصاص الافتراضي
 Description,الوصف
 Do Not Count the Start Day,عدم احتساب يوم البداية
+Done,تم
+Due Date,تاريخ الاستحقاق
 Email,البريد الإلكتروني
+Explanation,الشرح
 Family,أحوال شخصية
 First instance,أول درجة
 Friday,الجمعة
@@ -38,6 +47,7 @@ Hearing,الجلسة
 Hearing Date,تاريخ الجلسة
 Hearing Time,وقت الجلسة
 Holidays,الإجازات الرسمية
+How this date was reached,كيف تم الوصول لهذا التاريخ
 "If the last day is a weekend or holiday, the deadline moves to the next working day.",إذا وقع آخر يوم في عطلة أسبوعية أو إجازة رسمية ينتقل الميعاد لأول يوم عمل.
 Judgment,الحكم
 Judgment Date,تاريخ الحكم
@@ -51,6 +61,7 @@ Label,الوصف
 Labor,عمالي
 Lead,مسؤول
 Leave empty to use the default jurisdiction.,اتركه فارغاً لاستخدام الاختصاص الافتراضي.
+Legal Deadline,ميعاد قانوني
 Legal Deadline Rule,قاعدة ميعاد قانوني
 Legal Hearing,جلسة
 Legal Holiday,إجازة
@@ -63,6 +74,7 @@ Legal Source and Notes,المصدر القانوني وملاحظات
 Level,الدرجة
 Matter,القضية
 Member,عضو
+Missed,فات
 Monday,الاثنين
 Move to the Next Working Day,الترحيل لأول يوم عمل
 National ID,الرقم القومي
@@ -84,6 +96,7 @@ Party Type,نوع الطرف
 Period,المدة
 Phone,الهاتف
 Practice Area,مجال القضية
+Proposed,مقترح
 Real Estate,عقاري
 Related,ذو صلة
 Result,القرار
@@ -97,10 +110,14 @@ Rule,القاعدة
 Rule Name,اسم القاعدة
 Rule {0} does not exist,القاعدة {0} غير موجودة
 Saturday,السبت
+Start Date,تاريخ البداية
 Status,الحالة
 Sunday,الأحد
 Team,الفريق
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
+The deadline is {0},حالة الميعاد: {0}
+The judgment or notification date the period counts from.,تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.
+"The rule {0} has not been reviewed by a lawyer, so this deadline cannot be confirmed yet.",القاعدة {0} لم يراجعها محامٍ بعد، لذلك لا يمكن تأكيد هذا الميعاد حالياً.
 This rule is already reviewed,هذه القاعدة تمت مراجعتها بالفعل
 Thursday,الخميس
 Title,العنوان

@@ -37,3 +37,21 @@ def test_only_reviewer_role_can_mark_reviewed():
 	assert "whitelist" in deco and "POST" in deco
 	body = ast.unparse(fn)
 	assert "only_for" in body and "Legal Rules Reviewer" in body
+
+
+def _fn(name):
+	tree = ast.parse(_read("api.py"))
+	return next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == name)
+
+
+def test_confirm_and_propose_are_post_and_checked():
+	for name in ("propose_deadline", "confirm_deadline"):
+		fn = _fn(name)
+		assert "POST" in ast.unparse(fn.decorator_list[0])
+		body = ast.unparse(fn)
+		assert "check_permission" in body or "has_permission" in body
+
+
+def test_confirm_locks_the_row():
+	body = ast.unparse(_fn("confirm_deadline"))
+	assert "need_status" in body and "can_confirm" in body

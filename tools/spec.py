@@ -179,3 +179,25 @@ DOCTYPES.append(dict(
 		F("next_hearing_date", "Date", "Next Hearing Date"),
 	],
 ))
+
+DOCTYPES.append(dict(
+	name="Legal Deadline", autoname="format:DL-{YYYY}-{#####}", title_field="court_case", icon="fa fa-clock-o",
+	search_fields="court_case,matter,rule,status", perms="practice",
+	fields=[
+		S("Deadline"),
+		F("court_case", "Link", "Court Case", options="Court Case", reqd=1, in_list_view=1),
+		F("matter", "Link", "Matter", options="Legal Matter", fetch_from="court_case.matter", read_only=1, in_standard_filter=1),
+		F("rule", "Link", "Rule", options="Legal Deadline Rule", reqd=1, in_list_view=1),
+		C(),
+		F("start_date", "Date", "Start Date", reqd=1, description="The judgment or notification date the period counts from."),
+		F("due_date", "Date", "Due Date", read_only=1, in_list_view=1, no_copy=1),
+		F("status", "Select", "Status", read_only=1, in_list_view=1, in_standard_filter=1, default="Proposed",
+			options="Proposed\nConfirmed\nMissed\nDone", no_copy=1),
+		S("How this date was reached"),
+		F("explanation", "Long Text", "Explanation", read_only=1, no_copy=1),
+		S("Confirmation"),
+		F("confirmed_by", "Link", "Confirmed By", options="User", read_only=1, no_copy=1),
+		C(),
+		F("confirmed_on", "Date", "Confirmed On", read_only=1, no_copy=1),
+	],
+))
