@@ -1,8 +1,35 @@
 # LedgerX Legal
 
-Law-practice management for LedgerX: parties, matters and court cases, hearings, deadlines with configurable
-country rules (Egypt by default), time and fees, invoices, and client trust accounts.
-Design: see `docs/superpowers/specs/2026-12-06-legal-module-design.md` in the `ledgerx` repository.
+Law-practice management for LedgerX, for any office from one lawyer to a large firm.
 
-Deadline rules shipped for Egypt are drafts marked "Not reviewed": a lawyer must review them before a deadline
-calculated from them can be confirmed.
+## What is in version 0.1.1 (phase 1)
+- Parties (clients, opponents, related, witnesses); a client gets an ERPNext Customer automatically.
+- Matters with a team; a Matter holds several Court Cases; each case has Hearings and Deadlines.
+- Per-matter access: Legal Admin and System Manager see everything; others see matters they own or are a team member of.
+- Deadline engine: rules per jurisdiction (Gregorian or Hijri, days/months/years, weekend and holiday roll, judicial
+  recess). The result always shows its working. Egypt is the default jurisdiction.
+- **Review gate:** the Egyptian rules are drafts marked "Not reviewed". A deadline from a not-reviewed rule can be
+  proposed but not confirmed until a user with the `Legal Rules Reviewer` role marks the rule "Reviewed".
+- Time (ERPNext Timesheet with a Legal Matter column), fee agreements, expenses, and one-click draft Sales Invoice
+  from unbilled time and billable expenses; Matter Profitability report (per matter or per lawyer).
+- Client trust accounts: one liability account per client under "Client Trust Funds", optional bank account, deposits,
+  withdrawals and transfers to fees posted as Journal Entries; a withdrawal above the balance is rejected and a
+  posted transaction can never be changed or posted twice.
+- Access log (who opened which matter, case, party, trust record) and a JSON export of a whole matter.
+- Hijri date shown beside the Gregorian date on hearings and deadlines. Arabic translation included.
+
+## Not included (on purpose)
+No Najiz or tax-authority integration, no automatic WhatsApp sending, no AI legal advice, no conflict-of-interest
+check yet (phase 2), no invoice button for fixed/retainer/success-fee agreements yet.
+
+## Install
+```
+bench get-app <repo-url> ledgerx-legal
+bench --site SITE install-app ledgerx_legal
+bench --site SITE migrate
+bench --site SITE execute ledgerx_legal.install.load_demo   # optional demo data
+```
+
+## Tests
+`python3 -m pytest ledgerx_legal/tests -q` (pure Python; needs `hijridate`).
+Design and plan: `docs/superpowers/` in the `ledgerx` repository.

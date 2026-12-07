@@ -112,3 +112,32 @@ AR.update({
 	"You are not allowed to post trust transactions": "غير مسموح لك بترحيل حركات الأمانات",
 })
 AR.update({"Accounting": "المحاسبة"})
+AR.update({
+	"Legal Access Log": "سجل الاطلاع", "Document Type": "نوع المستند", "Document Name": "اسم المستند", "Action": "الإجراء",
+	"Opened": "فُتح", "Exported": "صُدّر", "Accessed At": "وقت الاطلاع",
+	"Only a Legal Admin can mark a rule as reviewed": "",
+})
+AR.pop("Only a Legal Admin can mark a rule as reviewed")
+AR.update({
+	"Only a proposed deadline can be recalculated": "لا يمكن إعادة حساب إلا الميعاد المقترح",
+	"Recess row {0}: the end is before the start": "صف العطلة {0}: النهاية قبل البداية",
+	"The company has no 'Current Liabilities' account group": "الشركة ليس لها مجموعة حسابات 'الخصوم المتداولة'",
+	"The document is {0}": "حالة المستند: {0}",
+	"The matter is closed. Reopen it before adding a case.": "القضية مغلقة. أعد فتحها قبل إضافة دعوى.",
+	"The period must be at least 1": "يجب ألا تقل المدة عن 1",
+	"The rule changed, so it must be reviewed again.": "تغيرت القاعدة، لذلك يجب مراجعتها مرة أخرى.",
+	"This document type is not logged": "هذا النوع من المستندات غير مسجل في السجل",
+	"You are not allowed to create deadlines": "غير مسموح لك بإنشاء مواعيد",
+	"{0} is listed twice in the team": "{0} مكرر في الفريق",
+	"{0} is not a Client. Change the party type first or choose another client.": "{0} ليس موكلاً. غيّر نوع الطرف أولاً أو اختر موكلاً آخر.",
+	"Start date is required": "تاريخ البداية مطلوب",
+	"The rule must count at least 1 day/month/year": "يجب أن تحسب القاعدة يوماً أو شهراً أو سنة على الأقل",
+	"No working day found: check the weekend and holiday settings": "لا يوجد يوم عمل: راجع إعدادات العطلة الأسبوعية والإجازات",
+	"Deadline did not settle: check the recess and holiday settings": "تعذر تحديد الميعاد: راجع إعدادات العطلة القضائية والإجازات",
+	"Weekend days must be 0-6": "أيام العطلة الأسبوعية يجب أن تكون من 0 إلى 6",
+	"Opened": "فُتح",
+})
+AR.update({
+	"Invoice Time and Expenses": "فوترة الوقت والمصروفات", "Export Matter": "تصدير القضية", "Actions": "إجراءات",
+	"Confirm Deadline": "تأكيد الميعاد", "Mark as Reviewed": "تأشير كمُراجَعة", "Post Transaction": "ترحيل الحركة",
+})

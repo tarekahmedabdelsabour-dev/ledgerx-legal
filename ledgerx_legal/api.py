@@ -156,3 +156,54 @@ def post_trust_transaction(name):
 	txn.save(ignore_permissions=True)
 	ta.refresh_balance()
 	return je
+
+
+LOGGED = {"Legal Matter", "Court Case", "Legal Hearing", "Legal Deadline", "Legal Party", "Legal Trust Account",
+          "Legal Trust Transaction", "Legal Fee Agreement"}
+
+
+def _write_log(doctype, name, action):
+	frappe.get_doc({"doctype": "Legal Access Log", "user": frappe.session.user, "reference_doctype": doctype,
+	                "reference_name": name, "action": action, "accessed_at": frappe.utils.now_datetime()}).insert(ignore_permissions=True)
+
+
+@frappe.whitelist(methods=["POST"])
+def log_access(doctype, name):
+	"""Record that the current user opened a sensitive legal document (once a minute per user and document)."""
+	if doctype not in LOGGED:
+		frappe.throw(_("This document type is not logged"))
+	frappe.has_permission(doctype, "read", name, throw=True)
+	since = frappe.utils.add_to_date(frappe.utils.now_datetime(), minutes=-1)
+	if frappe.db.exists("Legal Access Log", {"user": frappe.session.user, "reference_doctype": doctype,
+	                                         "reference_name": name, "action": "Opened", "accessed_at": [">", since]}):
+		return
+	_write_log(doctype, name, "Opened")
+
+
+@frappe.whitelist()
+def get_hijri_label(date):
+	from ledgerx_legal.utils.dates import hijri_label
+
+	return hijri_label(date)
+
+
+@frappe.whitelist(methods=["POST"])
+def export_matter(matter):
+	"""Everything the firm holds about one matter, as JSON, for the client or an auditor. Honors the user's read permission."""
+	m = frappe.get_doc("Legal Matter", matter)
+	m.check_permission("read")
+	cases = frappe.get_list("Court Case", filters={"matter": matter}, fields=["*"])
+	out = {
+		"matter": m.as_dict(),
+		"client": frappe.get_doc("Legal Party", m.client).as_dict() if frappe.has_permission("Legal Party", "read", m.client) else None,
+		"court_cases": cases,
+		"hearings": frappe.get_list("Legal Hearing", filters={"matter": matter}, fields=["*"]),
+		"deadlines": frappe.get_list("Legal Deadline", filters={"matter": matter}, fields=["*"]),
+		"fee_agreements": frappe.get_list("Legal Fee Agreement", filters={"matter": matter}, fields=["*"]),
+		"expenses": frappe.get_list("Legal Expense", filters={"matter": matter}, fields=["*"]),
+		"time_entries": frappe.get_all("Timesheet Detail", filters={"legal_matter": matter, "parenttype": "Timesheet"},
+		                               fields=["parent", "from_time", "to_time", "hours", "is_billable", "description", "sales_invoice"]),
+		"trust_accounts": frappe.get_list("Legal Trust Account", filters={"client": m.client}, fields=["name", "company", "balance"]),
+	}
+	_write_log("Legal Matter", matter, "Exported")
+	return out

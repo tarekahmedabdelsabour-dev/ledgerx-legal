@@ -278,3 +278,16 @@ DOCTYPES.append(dict(
 		F("journal_entry", "Link", "Journal Entry", options="Journal Entry", read_only=1, no_copy=1),
 	],
 ))
+
+# --------------------------------------------------------------------------- access log
+DOCTYPES.append(dict(
+	name="Legal Access Log", autoname="hash", title_field="reference_name", icon="fa fa-eye", perms="log",
+	search_fields="user,reference_doctype,reference_name",
+	fields=[
+		F("user", "Link", "User", options="User", read_only=1, in_list_view=1, in_standard_filter=1),
+		F("reference_doctype", "Data", "Document Type", read_only=1, in_list_view=1, in_standard_filter=1),
+		F("reference_name", "Data", "Document Name", read_only=1, in_list_view=1),
+		F("action", "Select", "Action", read_only=1, in_list_view=1, options="Opened\nExported"),
+		F("accessed_at", "Datetime", "Accessed At", read_only=1, in_list_view=1),
+	],
+))

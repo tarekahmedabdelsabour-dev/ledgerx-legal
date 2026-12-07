@@ -36,3 +36,4 @@ has_permission = {
 }
 
 scheduler_events = {"daily": ["ledgerx_legal.tasks.daily"]}
+app_include_icons = ["/assets/ledgerx_legal/icons/module-icons.svg"]

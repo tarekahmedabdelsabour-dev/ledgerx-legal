@@ -79,3 +79,33 @@ def after_migrate():
 	_run(seed_egypt)
 	_run(ensure_custom_fields)
 	frappe.clear_cache()
+
+
+DEMO_CLIENT = "Demo Client - Al Nour Trading"
+
+
+def load_demo():
+	"""Idempotent demo data: one client, one matter with two cases, hearings, a fee agreement and a proposed deadline.
+	Run: bench --site SITE execute ledgerx_legal.install.load_demo"""
+	from frappe.utils import add_days, today
+
+	seed_egypt()
+	if frappe.db.exists("Legal Party", {"party_name": DEMO_CLIENT}):
+		return "already loaded"
+	client = frappe.get_doc({"doctype": "Legal Party", "party_name": DEMO_CLIENT, "party_type": "Client", "is_company": 1,
+	                         "commercial_register": "DEMO-12345"}).insert(ignore_permissions=True)
+	frappe.get_doc({"doctype": "Legal Party", "party_name": "Demo Opponent - Delta Co", "party_type": "Opponent",
+	                "is_company": 1}).insert(ignore_permissions=True)
+	matter = frappe.get_doc({"doctype": "Legal Matter", "title": "Demo: supply contract dispute", "client": client.name,
+	                         "practice_area": "Commercial"}).insert(ignore_permissions=True)
+	cases = []
+	for level, court, number in (("First instance", "Cairo Economic Court", "1450"), ("Appeal", "Cairo Court of Appeal", "880")):
+		cases.append(frappe.get_doc({"doctype": "Court Case", "matter": matter.name, "level": level, "court": court,
+		                             "case_number": number, "case_year": int(today()[:4])}).insert(ignore_permissions=True))
+	for offset in (14, 42):
+		frappe.get_doc({"doctype": "Legal Hearing", "court_case": cases[0].name, "hearing_date": add_days(today(), offset)}).insert(ignore_permissions=True)
+	frappe.get_doc({"doctype": "Legal Fee Agreement", "matter": matter.name, "fee_type": "Hourly", "rate": 500}).insert(ignore_permissions=True)
+	frappe.get_doc({"doctype": "Legal Deadline", "court_case": cases[0].name, "rule": "EG - Appeal of a civil or commercial judgment",
+	                "start_date": today()}).insert(ignore_permissions=True)
+	frappe.db.commit()
+	return "loaded"
