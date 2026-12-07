@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-06 22:24:24.107481",
+ "creation": "2026-12-07 06:40:13.222189",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -121,7 +121,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-06 22:24:24.107481",
+ "modified": "2026-12-07 06:40:13.222189",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Jurisdiction",

@@ -22,3 +22,15 @@ add_to_apps_screen = [
 
 after_install = "ledgerx_legal.install.after_install"
 after_migrate = "ledgerx_legal.install.after_migrate"
+
+permission_query_conditions = {
+	"Legal Matter": "ledgerx_legal.utils.scope.cond_legal_matter",
+	"Court Case": "ledgerx_legal.utils.scope.cond_court_case",
+	"Legal Hearing": "ledgerx_legal.utils.scope.cond_legal_hearing",
+}
+
+has_permission = {
+	"Legal Matter": "ledgerx_legal.utils.scope.has_permission",
+	"Court Case": "ledgerx_legal.utils.scope.has_permission",
+	"Legal Hearing": "ledgerx_legal.utils.scope.has_permission",
+}

@@ -89,3 +89,93 @@ DOCTYPES.append(dict(
 		F("reviewed_on", "Date", "Reviewed On", read_only=1, no_copy=1),
 	],
 ))
+
+# --------------------------------------------------------------------------- parties, matters, cases, hearings
+PRACTICE_AREAS = "Civil\nCriminal\nCommercial\nFamily\nLabor\nAdministrative\nReal Estate\nCorporate\nArbitration\nOther"
+
+DOCTYPES.append(dict(
+	name="Legal Party", autoname="format:PTY-{#####}", title_field="party_name", icon="fa fa-user",
+	search_fields="party_name,national_id,commercial_register,phone", perms="practice",
+	fields=[
+		S("Party"),
+		F("party_name", "Data", "Party Name", reqd=1, in_list_view=1),
+		F("party_type", "Select", "Party Type", reqd=1, in_list_view=1, in_standard_filter=1, default="Client",
+			options="Client\nOpponent\nRelated\nWitness"),
+		F("is_company", "Check", "Company"),
+		C(),
+		F("national_id", "Data", "National ID"),
+		F("commercial_register", "Data", "Commercial Register"),
+		F("customer", "Link", "Customer", options="Customer", read_only=1, no_copy=1,
+			description="Created automatically for clients so invoices and payments go through accounting."),
+		S("Contact"),
+		F("phone", "Data", "Phone", options="Phone"),
+		F("email", "Data", "Email", options="Email"),
+		C(),
+		F("address", "Small Text", "Address"),
+		F("notes", "Small Text", "Notes"),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Matter Team", istable=True,
+	fields=[
+		F("user", "Link", "User", options="User", reqd=1, in_list_view=1),
+		F("team_role", "Select", "Role", in_list_view=1, default="Member", options="Lead\nMember"),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Matter", autoname="format:MAT-{YYYY}-{#####}", title_field="title", icon="fa fa-briefcase",
+	search_fields="title,client,practice_area,status", perms="practice",
+	fields=[
+		S("Matter"),
+		F("title", "Data", "Title", reqd=1, in_list_view=1),
+		F("client", "Link", "Client", options="Legal Party", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("practice_area", "Select", "Practice Area", in_list_view=1, in_standard_filter=1, options=PRACTICE_AREAS),
+		C(),
+		F("status", "Select", "Status", default="Open", reqd=1, in_list_view=1, in_standard_filter=1, options="Open\nOn hold\nClosed"),
+		F("opened_on", "Date", "Opened On", default="Today"),
+		F("jurisdiction", "Link", "Jurisdiction", options="Legal Jurisdiction",
+			description="Leave empty to use the default jurisdiction."),
+		S("Team"),
+		F("team", "Table", "Team", options="Legal Matter Team",
+			description="Only these users, the creator and Legal Admin can open this matter."),
+		S("Description"),
+		F("description", "Text Editor", "Description"),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Court Case", autoname="format:CASE-{YYYY}-{#####}", title_field="case_number", icon="fa fa-gavel",
+	search_fields="case_number,court,matter", perms="practice",
+	fields=[
+		S("Case"),
+		F("matter", "Link", "Matter", options="Legal Matter", reqd=1, in_list_view=1, in_standard_filter=1),
+		F("level", "Select", "Level", reqd=1, in_list_view=1, default="First instance", options="First instance\nAppeal\nCassation"),
+		F("status", "Select", "Status", reqd=1, in_list_view=1, default="Open", options="Open\nJudgment issued\nAppealed\nClosed"),
+		C(),
+		F("court", "Data", "Court", reqd=1, in_list_view=1),
+		F("circuit", "Data", "Circuit"),
+		F("case_number", "Data", "Case Number", reqd=1, in_list_view=1),
+		F("case_year", "Int", "Case Year"),
+		S("Judgment"),
+		F("judgment_date", "Date", "Judgment Date",
+			description="Appeal and cassation periods count from this date. Deadlines are proposed from it."),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Hearing", autoname="format:HRG-{YYYY}-{#####}", title_field="court_case", icon="fa fa-calendar",
+	search_fields="court_case,matter,hearing_date", perms="practice",
+	fields=[
+		S("Hearing"),
+		F("court_case", "Link", "Court Case", options="Court Case", reqd=1, in_list_view=1),
+		F("matter", "Link", "Matter", options="Legal Matter", fetch_from="court_case.matter", read_only=1, in_standard_filter=1),
+		C(),
+		F("hearing_date", "Date", "Hearing Date", reqd=1, in_list_view=1),
+		F("hearing_time", "Time", "Hearing Time"),
+		S("Outcome"),
+		F("result", "Small Text", "Result"),
+		F("next_hearing_date", "Date", "Next Hearing Date"),
+	],
+))

@@ -72,6 +72,9 @@ PERMS = {
 	# reference data: Legal Admin maintains it, everyone in the practice reads it
 	"master": [("Legal Admin", "cr_w_d_exp_rep_prt_eml_shr"), ("System Manager", "cr_w_d_exp_rep_prt_eml_shr")]
 		+ [(r, "r_rep_prt") for r in ALL_ROLES],
+	# working records: lawyers and staff create/edit, the accountant reads, only Legal Admin deletes
+	"practice": [("Legal Admin", "cr_w_d_exp_rep_prt_eml_shr"), ("System Manager", "cr_w_d_exp_rep_prt_eml_shr"),
+		("Legal Lawyer", "r_w_cr_exp_rep_prt_eml_shr"), ("Legal Staff", "r_w_cr_rep_prt"), ("Legal Accountant", "r_rep_prt")],
 	"settings": [("Legal Admin", "r_w"), ("System Manager", "r_w")] + [(r, "r") for r in ALL_ROLES],
 	"log": [("Legal Admin", "r_exp_rep_prt"), ("System Manager", "r_exp_rep_prt")],
 	"child": [],

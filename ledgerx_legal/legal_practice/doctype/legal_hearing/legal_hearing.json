@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 06:40:13.222189",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "court_case",
+  "matter",
+  "column_break_1",
+  "hearing_date",
+  "hearing_time",
+  "section_break_2",
+  "result",
+  "next_hearing_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Hearing"
+  },
+  {
+   "fieldname": "court_case",
+   "fieldtype": "Link",
+   "label": "Court Case",
+   "options": "Court Case",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Matter",
+   "options": "Legal Matter",
+   "fetch_from": "court_case.matter",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "hearing_date",
+   "fieldtype": "Date",
+   "label": "Hearing Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hearing_time",
+   "fieldtype": "Time",
+   "label": "Hearing Time"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Outcome"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Small Text",
+   "label": "Result"
+  },
+  {
+   "fieldname": "next_hearing_date",
+   "fieldtype": "Date",
+   "label": "Next Hearing Date"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 06:40:13.222189",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Hearing",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:HRG-{YYYY}-{#####}",
+ "title_field": "court_case",
+ "search_fields": "court_case,matter,hearing_date",
+ "icon": "fa fa-calendar",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

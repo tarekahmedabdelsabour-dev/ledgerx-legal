@@ -30,3 +30,27 @@ AR = {
 	"This rule is already reviewed": "هذه القاعدة تمت مراجعتها بالفعل",
 	"Rule {0} does not exist": "القاعدة {0} غير موجودة",
 }
+
+AR.update({
+	"Address": "العنوان", "Administrative": "إداري", "Appeal": "استئناف", "Appealed": "تم الاستئناف", "Arbitration": "تحكيم",
+	"Case": "الدعوى", "Case Number": "رقم الدعوى", "Case Year": "سنة الدعوى", "Cassation": "نقض", "Circuit": "الدائرة",
+	"Civil": "مدني", "Client": "موكل", "Closed": "مغلقة", "Commercial": "تجاري", "Commercial Register": "السجل التجاري",
+	"Company": "شركة", "Contact": "بيانات الاتصال", "Corporate": "شركات", "Court": "المحكمة", "Court Case": "دعوى قضائية",
+	"Criminal": "جنائي", "Customer": "العميل", "Description": "الوصف", "Email": "البريد الإلكتروني", "Family": "أحوال شخصية",
+	"First instance": "أول درجة", "Hearing": "الجلسة", "Hearing Date": "تاريخ الجلسة", "Hearing Time": "وقت الجلسة",
+	"Judgment": "الحكم", "Judgment Date": "تاريخ الحكم", "Judgment issued": "صدر الحكم", "Labor": "عمالي",
+	"Lead": "مسؤول", "Legal Hearing": "جلسة", "Legal Matter": "قضية", "Legal Matter Team": "فريق القضية",
+	"Legal Party": "طرف", "Level": "الدرجة", "Matter": "القضية", "Member": "عضو", "National ID": "الرقم القومي",
+	"Next Hearing Date": "تاريخ الجلسة القادمة", "Notes": "ملاحظات", "On hold": "معلقة", "Open": "مفتوحة",
+	"Opened On": "تاريخ الفتح", "Opponent": "خصم", "Other": "أخرى", "Outcome": "نتيجة الجلسة", "Party": "الطرف",
+	"Party Name": "اسم الطرف", "Party Type": "نوع الطرف", "Phone": "الهاتف", "Practice Area": "مجال القضية",
+	"Real Estate": "عقاري", "Related": "ذو صلة", "Result": "القرار", "Role": "الدور", "Status": "الحالة",
+	"Team": "الفريق", "Title": "العنوان", "User": "المستخدم", "Witness": "شاهد",
+	"Created automatically for clients so invoices and payments go through accounting.":
+		"يُنشأ تلقائياً للموكلين لتمر الفواتير والمدفوعات عبر المحاسبة.",
+	"Leave empty to use the default jurisdiction.": "اتركه فارغاً لاستخدام الاختصاص الافتراضي.",
+	"Only these users, the creator and Legal Admin can open this matter.":
+		"هؤلاء المستخدمون ومنشئ القضية ومدير القانونية فقط يستطيعون فتحها.",
+	"Appeal and cassation periods count from this date. Deadlines are proposed from it.":
+		"تُحسب مواعيد الاستئناف والنقض من هذا التاريخ، وتُقترح المواعيد بناءً عليه.",
+})

@@ -1,0 +1,159 @@
+{
+ "actions": [],
+ "creation": "2026-12-07 06:40:13.222189",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "matter",
+  "level",
+  "status",
+  "column_break_1",
+  "court",
+  "circuit",
+  "case_number",
+  "case_year",
+  "section_break_2",
+  "judgment_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Case"
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Matter",
+   "options": "Legal Matter",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Select",
+   "label": "Level",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "First instance",
+   "options": "First instance\nAppeal\nCassation"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "reqd": 1,
+   "in_list_view": 1,
+   "default": "Open",
+   "options": "Open\nJudgment issued\nAppealed\nClosed"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "court",
+   "fieldtype": "Data",
+   "label": "Court",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "circuit",
+   "fieldtype": "Data",
+   "label": "Circuit"
+  },
+  {
+   "fieldname": "case_number",
+   "fieldtype": "Data",
+   "label": "Case Number",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "case_year",
+   "fieldtype": "Int",
+   "label": "Case Year"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Judgment"
+  },
+  {
+   "fieldname": "judgment_date",
+   "fieldtype": "Date",
+   "label": "Judgment Date",
+   "description": "Appeal and cassation periods count from this date. Deadlines are proposed from it."
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-07 06:40:13.222189",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Court Case",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:CASE-{YYYY}-{#####}",
+ "title_field": "case_number",
+ "search_fields": "case_number,court,matter",
+ "icon": "fa fa-gavel",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}
