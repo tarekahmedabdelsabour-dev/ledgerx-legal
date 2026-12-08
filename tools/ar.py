@@ -211,3 +211,4 @@ AR.update({
 	"Frappe CRM is not installed, or this is not a CRM lead or deal": "Frappe CRM غير مثبت، أو هذا ليس عميلاً محتملاً أو صفقة",
 	"The CRM record has no name to create a client from": "سجل CRM بلا اسم لإنشاء موكل منه", "Raven is not installed": "Raven غير مثبت",
 })
+AR.update({"Home": "الرئيسية"})
