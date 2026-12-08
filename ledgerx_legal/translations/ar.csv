@@ -17,6 +17,8 @@ Appeal and cassation periods count from this date. Deadlines are proposed from i
 Appealed,تم الاستئناف
 Approved Template Name,اسم القالب المعتمد
 Arbitration,تحكيم
+Archived,مؤرشف
+"Assigned automatically, in order, inside the case file. A number is never reused.",يُعطى تلقائياً بالترتيب داخل ملف القضية. لا يُعاد استخدام أي رقم.
 Automatic Reminders,التذكير التلقائي
 Balance,الرصيد
 Bank Account (optional),الحساب البنكي (اختياري)
@@ -24,7 +26,9 @@ Billable,قابل للفوترة
 Billed Fees,الأتعاب المفوترة
 Calendar,التقويم
 Case,الدعوى
+Case File,ملف القضية
 Case Number,رقم الدعوى
+Case Type,نوع القضية
 Case Year,سنة الدعوى
 Cassation,نقض
 Circuit,الدائرة
@@ -47,7 +51,9 @@ Confirmed,مؤكد
 Confirmed By,أكده
 Confirmed On,تاريخ التأكيد
 Contact,بيانات الاتصال
+Contract,عقد
 Corporate,شركات
+Correspondence,مراسلات
 Cost of Time,تكلفة الوقت
 Could not reach WhatsApp. Try again later.,تعذر الاتصال بواتساب. حاول لاحقاً.
 Counting,الحساب
@@ -72,6 +78,8 @@ Deposits less withdrawals and transfers to fees. Recalculated from posted transa
 Description,الوصف
 Details,التفاصيل
 Do Not Count the Start Day,عدم احتساب يوم البداية
+Document,المستند
+Document Date,تاريخ المستند
 Document Name,اسم المستند
 Document Type,نوع المستند
 Done,تم
@@ -81,6 +89,7 @@ Email,البريد الإلكتروني
 Ended,منتهٍ
 Entered by hand (for example the electronic invoice number). LedgerX does not connect to the tax authority here.,يُسجَّل يدوياً (مثل رقم الفاتورة الإلكترونية). لا يوجد اتصال هنا بمصلحة الضرائب.
 Entered by hand. LedgerX does not connect to Najiz.,يُسجَّل يدوياً. لا يوجد اتصال بين LedgerX وناجز.
+Evidence,دليل
 Expense,المصروف
 Expenses,المصروفات
 Explanation,الشرح
@@ -88,6 +97,7 @@ Export Matter,تصدير القضية
 Exported,صُدّر
 Family,أحوال شخصية
 Fee Type,نوع الأتعاب
+File,الملف
 "Fill in the WhatsApp phone number ID, access token and template name in Legal Settings",أدخل معرّف رقم واتساب والمفتاح واسم القالب في إعدادات المحاماة
 First instance,أول درجة
 Fixed,مقطوعة
@@ -103,11 +113,13 @@ Hourly Rate,سعر الساعة
 Hours,الساعات
 Hours must be above zero and the rate cannot be negative,يجب أن تكون الساعات أكبر من صفر وألا يكون السعر سالباً
 How this date was reached,كيف تم الوصول لهذا التاريخ
+Identity document,مستند هوية
 "If the last day is a weekend or holiday, the deadline moves to the next working day.",إذا وقع آخر يوم في عطلة أسبوعية أو إجازة رسمية ينتقل الميعاد لأول يوم عمل.
+Image or PDF of the document.,صورة المستند أو ملف PDF.
 Invoice Time and Expenses,فوترة الوقت والمصروفات
 Invoiced,تمت فوترته
 Journal Entry,قيد يومية
-Judgment,الحكم
+Judgment,حكم
 Judgment Date,تاريخ الحكم
 Judgment issued,صدر الحكم
 Judicial,قضائية
@@ -117,10 +129,13 @@ Jurisdiction Name,اسم الاختصاص
 Kind,النوع
 Label,الوصف
 Labor,عمالي
+Last Document Number,آخر رقم مستند
 Lawyer,المحامي
 Lead,مسؤول
 Leave empty to use the default jurisdiction.,اتركه فارغاً لاستخدام الاختصاص الافتراضي.
 Legal Access Log,سجل الاطلاع
+Legal Case Document,مستند ملف القضية
+Legal Case File,ملف القضية
 Legal Deadline,ميعاد قانوني
 Legal Deadline Rule,قاعدة ميعاد قانوني
 Legal Expense,مصروف قضية
@@ -149,7 +164,9 @@ Matter,القضية
 Matter Profitability,ربحية القضايا
 Matter {0} has no active hourly fee agreement,القضية {0} ليس لها اتفاق أتعاب بالساعة ساري
 Member,عضو
+Memorandum,مذكرة
 Messaged,تمت المراسلة
+Minutes,محضر
 Missed,فات
 Monday,الاثنين
 Move to the Next Working Day,الترحيل لأول يوم عمل
@@ -158,10 +175,12 @@ Najiz Reference,مرجع ناجز
 Najiz and Official Records,ناجز والسجلات الرسمية
 National ID,الرقم القومي
 Next Hearing Date,تاريخ الجلسة القادمة
+No files were sent,لم يتم إرسال ملفات
 No working day found: check the weekend and holiday settings,لا يوجد يوم عمل: راجع إعدادات العطلة الأسبوعية والإجازات
 Not reviewed,لم تُراجع
 Notes,ملاحظات
 Nothing to invoice for matter {0},لا يوجد ما يُفوتر في القضية {0}
+Number in File,الرقم داخل الملف
 Off,متوقف
 Official,رسمية
 Official holidays change every year. Enter them here before relying on a deadline that falls near one.,الإجازات الرسمية تتغير كل سنة. سجلها هنا قبل الاعتماد على ميعاد يقع بالقرب منها.
@@ -183,6 +202,7 @@ Phone,الهاتف
 Post Transaction,ترحيل الحركة
 Posted,مرحّلة
 Posting Date,تاريخ الترحيل
+Power of attorney,توكيل
 Practice Area,مجال القضية
 Proposed,مقترح
 "RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT",القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه
@@ -209,11 +229,14 @@ Rule {0} does not exist,القاعدة {0} غير موجودة
 Sales Invoice,فاتورة مبيعات
 Saturday,السبت
 Send WhatsApp,إرسال واتساب
+Send at most {0} files at a time,أرسل {0} ملف كحد أقصى في المرة الواحدة
 "Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default.",يرسل رسالة واحدة قبل كل جلسة بيوم، ولعملاء وافقوا على استلام رسائل واتساب فقط. متوقف افتراضياً.
 Sent,تم الإرسال
 "Set a default bank or cash account on the company, or choose a bank account on the trust account",حدد حساباً بنكياً أو نقدياً افتراضياً للشركة أو اختر حساباً بنكياً في حساب الأمانات
+Sets the file number series (for example CIV-2026-00001 for Civil). It cannot be changed later.,يحدد سلسلة ترقيم الملف (مثلاً CIV-2026-00001 للمدني). لا يمكن تغييره بعد ذلك.
 Start Date,تاريخ البداية
 Start date is required,تاريخ البداية مطلوب
+Statement of claim,صحيفة دعوى
 Status,الحالة
 Success fee,نسبة نجاح
 Sunday,الأحد
@@ -225,15 +248,18 @@ Territory,المنطقة
 The amount must be above zero,يجب أن يكون المبلغ أكبر من صفر
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
 The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.,الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.
+The case file is archived. Reopen it before adding documents.,ملف القضية مؤرشف. أعد فتحه قبل إضافة مستندات.
 The client has no phone number,الموكل ليس له رقم هاتف
 The company has no 'Current Liabilities' account group,الشركة ليس لها مجموعة حسابات 'الخصوم المتداولة'
 The company has no default receivable account,الشركة ليس لها حساب مدينين افتراضي
 The deadline is {0},حالة الميعاد: {0}
 The document is {0},حالة المستند: {0}
+The file {0} cannot be added to a case file,لا يمكن إضافة الملف {0} إلى ملف قضية
 The invoice currency must be the company currency,يجب أن تكون عملة الفاتورة هي عملة الشركة
 The invoice must be submitted and belong to this client,يجب أن تكون الفاتورة معتمدة ومخصصة لهذا الموكل
 The invoice this fee transfer pays. It cannot be more than the amount still due.,الفاتورة التي يسددها هذا التحويل. لا يمكن أن يزيد عن المتبقي منها.
 The judgment or notification date the period counts from.,تاريخ الحكم أو الإعلان الذي تُحسب منه المدة.
+The matter is closed. Reopen it before adding a case file.,القضية مغلقة. أعد فتحها قبل إضافة ملف قضية.
 The matter is closed. Reopen it before adding a case.,القضية مغلقة. أعد فتحها قبل إضافة دعوى.
 The matter is {0},حالة القضية: {0}
 The period must be at least 1,يجب ألا تقل المدة عن 1
@@ -265,8 +291,10 @@ Trust transfer to fees,تحويل أمانة للأتعاب
 Trust withdrawal,سحب أمانة
 Tuesday,الثلاثاء
 Unit,الوحدة
+Upload documents,رفع مستندات
 Used when a matter does not name another jurisdiction. Only one can be the default.,يُستخدم عندما لا تحدد القضية اختصاصاً آخر. يمكن أن يكون اختصاص واحد فقط هو الافتراضي.
 User,المستخدم
+View documents,عرض المستندات
 Wednesday,الأربعاء
 Weekend,العطلة الأسبوعية
 Weekend days must be 0-6,أيام العطلة الأسبوعية يجب أن تكون من 0 إلى 6
@@ -290,5 +318,6 @@ hijri,هجري
 months,شهور
 none,بدون
 years,سنوات
+{0} documents added,تمت إضافة {0} مستند
 {0} is listed twice in the team,{0} مكرر في الفريق
 {0} is not a Client. Change the party type first or choose another client.,{0} ليس موكلاً. غيّر نوع الطرف أولاً أو اختر موكلاً آخر.

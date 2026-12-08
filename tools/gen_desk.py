@@ -13,6 +13,8 @@ ITEMS = [
 	("Legal Matter", "Legal Matter", "DocType", "briefcase", None),
 	("Legal Party", "Legal Party", "DocType", "users", None),
 	("Court Case", "Court Case", "DocType", "gavel", None),
+	("Legal Case File", "Legal Case File", "DocType", "folder", None),
+	("Legal Case Document", "Legal Case Document", "DocType", "file", None),
 	("Legal Hearing", "Legal Hearing", "DocType", "calendar", None),
 	("Legal Deadline", "Legal Deadline", "DocType", "clock", None),
 	("Legal Fee Agreement", "Legal Fee Agreement", "DocType", "handshake", None),

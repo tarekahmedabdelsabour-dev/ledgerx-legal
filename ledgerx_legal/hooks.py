@@ -30,6 +30,8 @@ permission_query_conditions = {
 	"Legal Expense": "ledgerx_legal.utils.scope.cond_legal_expense",
 	"Legal Fee Agreement": "ledgerx_legal.utils.scope.cond_legal_fee_agreement",
 	"Legal Deadline": "ledgerx_legal.utils.scope.cond_legal_deadline",
+	"Legal Case File": "ledgerx_legal.utils.scope.cond_legal_case_file",
+	"Legal Case Document": "ledgerx_legal.utils.scope.cond_legal_case_document",
 }
 
 has_permission = {
@@ -39,6 +41,8 @@ has_permission = {
 	"Legal Expense": "ledgerx_legal.utils.scope.has_permission",
 	"Legal Fee Agreement": "ledgerx_legal.utils.scope.has_permission",
 	"Legal Deadline": "ledgerx_legal.utils.scope.has_permission",
+	"Legal Case File": "ledgerx_legal.utils.scope.has_permission",
+	"Legal Case Document": "ledgerx_legal.utils.scope.has_permission",
 }
 
 scheduler_events = {"daily": ["ledgerx_legal.tasks.daily"]}

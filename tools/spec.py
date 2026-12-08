@@ -209,6 +209,44 @@ DOCTYPES.append(dict(
 	],
 ))
 
+# --------------------------------------------------------------------------- case file (one per court case)
+DOCTYPES.append(dict(
+	name="Legal Case File", title_field="court_case", icon="fa fa-folder-open",
+	search_fields="court_case,matter,case_type", perms="practice",
+	fields=[
+		S("Case File"),
+		F("court_case", "Link", "Court Case", options="Court Case", reqd=1, unique=1, set_only_once=1, in_list_view=1),
+		F("matter", "Link", "Matter", options="Legal Matter", fetch_from="court_case.matter", read_only=1, in_standard_filter=1),
+		C(),
+		F("case_type", "Select", "Case Type", options=PRACTICE_AREAS, reqd=1, set_only_once=1, in_list_view=1, in_standard_filter=1,
+			description="Sets the file number series (for example CIV-2026-00001 for Civil). It cannot be changed later."),
+		F("status", "Select", "Status", default="Open", in_list_view=1, options="Open\nArchived"),
+		S("Notes"),
+		F("notes", "Small Text", "Notes"),
+		F("last_doc_no", "Int", "Last Document Number", read_only=1, no_copy=1, default="0", hidden=1),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Case Document", autoname="format:LDOC-{YYYY}-{#######}", title_field="title", icon="fa fa-file-image-o",
+	search_fields="title,case_file,doc_type", perms="practice", image_field="file",
+	fields=[
+		S("Document"),
+		F("case_file", "Link", "Case File", options="Legal Case File", reqd=1, in_list_view=1, in_standard_filter=1, set_only_once=1),
+		F("matter", "Link", "Matter", options="Legal Matter", fetch_from="case_file.matter", read_only=1, in_standard_filter=1),
+		F("doc_no", "Int", "Number in File", read_only=1, no_copy=1, in_list_view=1,
+			description="Assigned automatically, in order, inside the case file. A number is never reused."),
+		C(),
+		F("title", "Data", "Title", reqd=1, in_list_view=1),
+		F("doc_type", "Select", "Document Type", in_list_view=1, in_standard_filter=1, default="Other",
+			options="Statement of claim\nPower of attorney\nMemorandum\nJudgment\nContract\nIdentity document\nEvidence\nCorrespondence\nMinutes\nOther"),
+		F("doc_date", "Date", "Document Date"),
+		S("File"),
+		F("file", "Attach", "File", reqd=1, description="Image or PDF of the document."),
+		F("notes", "Small Text", "Notes"),
+	],
+))
+
 # --------------------------------------------------------------------------- fees and expenses
 DOCTYPES.append(dict(
 	name="Legal Fee Agreement", autoname="format:FEE-{YYYY}-{#####}", title_field="matter", icon="fa fa-handshake-o",

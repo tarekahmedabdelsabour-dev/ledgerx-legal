@@ -1,0 +1,151 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 06:35:22.661790",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "court_case",
+  "matter",
+  "column_break_1",
+  "case_type",
+  "status",
+  "section_break_2",
+  "notes",
+  "last_doc_no"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Case File"
+  },
+  {
+   "fieldname": "court_case",
+   "fieldtype": "Link",
+   "label": "Court Case",
+   "options": "Court Case",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Matter",
+   "options": "Legal Matter",
+   "fetch_from": "court_case.matter",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "case_type",
+   "fieldtype": "Select",
+   "label": "Case Type",
+   "options": "Civil\nCriminal\nCommercial\nFamily\nLabor\nAdministrative\nReal Estate\nCorporate\nArbitration\nOther",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Sets the file number series (for example CIV-2026-00001 for Civil). It cannot be changed later."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "default": "Open",
+   "in_list_view": 1,
+   "options": "Open\nArchived"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "last_doc_no",
+   "fieldtype": "Int",
+   "label": "Last Document Number",
+   "read_only": 1,
+   "no_copy": 1,
+   "default": "0",
+   "hidden": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 06:35:22.661790",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Case File",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "court_case",
+ "search_fields": "court_case,matter,case_type",
+ "icon": "fa fa-folder-open",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

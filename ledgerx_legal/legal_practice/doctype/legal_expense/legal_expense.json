@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-07 22:21:47.455082",
+ "creation": "2026-12-08 06:35:22.661790",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -92,7 +92,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-07 22:21:47.455082",
+ "modified": "2026-12-08 06:35:22.661790",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Expense",

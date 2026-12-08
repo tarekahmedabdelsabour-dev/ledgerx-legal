@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 06:35:22.661790",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_1",
+  "case_file",
+  "matter",
+  "doc_no",
+  "column_break_1",
+  "title",
+  "doc_type",
+  "doc_date",
+  "section_break_2",
+  "file",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "Document"
+  },
+  {
+   "fieldname": "case_file",
+   "fieldtype": "Link",
+   "label": "Case File",
+   "options": "Legal Case File",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Matter",
+   "options": "Legal Matter",
+   "fetch_from": "case_file.matter",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "doc_no",
+   "fieldtype": "Int",
+   "label": "Number in File",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "Assigned automatically, in order, inside the case file. A number is never reused."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "doc_type",
+   "fieldtype": "Select",
+   "label": "Document Type",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Other",
+   "options": "Statement of claim\nPower of attorney\nMemorandum\nJudgment\nContract\nIdentity document\nEvidence\nCorrespondence\nMinutes\nOther"
+  },
+  {
+   "fieldname": "doc_date",
+   "fieldtype": "Date",
+   "label": "Document Date"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "File"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "File",
+   "reqd": 1,
+   "description": "Image or PDF of the document."
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-08 06:35:22.661790",
+ "modified_by": "Administrator",
+ "module": "Legal Practice",
+ "name": "Legal Case Document",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Admin",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Lawyer",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Staff",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Legal Accountant"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:LDOC-{YYYY}-{#######}",
+ "title_field": "title",
+ "search_fields": "title,case_file,doc_type",
+ "image_field": "file",
+ "icon": "fa fa-file-image-o",
+ "track_changes": 1,
+ "allow_import": 1,
+ "show_title_field_in_link": 1
+}

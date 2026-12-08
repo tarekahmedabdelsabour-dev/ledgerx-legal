@@ -184,3 +184,20 @@ AR.update({
 	"This document type cannot be sent": "لا يمكن إرسال هذا النوع من المستندات",
 })
 AR.update({"Sent": "تم الإرسال"})
+AR.update({
+	"Legal Case File": "ملف القضية", "Legal Case Document": "مستند ملف القضية", "Case File": "ملف القضية",
+	"Case Type": "نوع القضية", "Archived": "مؤرشف", "Last Document Number": "آخر رقم مستند",
+	"Sets the file number series (for example CIV-2026-00001 for Civil). It cannot be changed later.":
+		"يحدد سلسلة ترقيم الملف (مثلاً CIV-2026-00001 للمدني). لا يمكن تغييره بعد ذلك.",
+	"Document": "المستند", "Number in File": "الرقم داخل الملف", "Document Type": "نوع المستند", "Document Date": "تاريخ المستند",
+	"Assigned automatically, in order, inside the case file. A number is never reused.":
+		"يُعطى تلقائياً بالترتيب داخل ملف القضية. لا يُعاد استخدام أي رقم.",
+	"File": "الملف", "Image or PDF of the document.": "صورة المستند أو ملف PDF.",
+	"Statement of claim": "صحيفة دعوى", "Power of attorney": "توكيل", "Memorandum": "مذكرة", "Judgment": "حكم",
+	"Contract": "عقد", "Identity document": "مستند هوية", "Evidence": "دليل", "Correspondence": "مراسلات", "Minutes": "محضر",
+	"Upload documents": "رفع مستندات", "View documents": "عرض المستندات", "{0} documents added": "تمت إضافة {0} مستند",
+	"The matter is closed. Reopen it before adding a case file.": "القضية مغلقة. أعد فتحها قبل إضافة ملف قضية.",
+	"The case file is archived. Reopen it before adding documents.": "ملف القضية مؤرشف. أعد فتحه قبل إضافة مستندات.",
+	"No files were sent": "لم يتم إرسال ملفات", "Send at most {0} files at a time": "أرسل {0} ملف كحد أقصى في المرة الواحدة",
+	"The file {0} cannot be added to a case file": "لا يمكن إضافة الملف {0} إلى ملف قضية",
+})

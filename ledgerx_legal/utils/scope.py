@@ -6,7 +6,8 @@ The SQL builders are pure (user and roles are passed in) so they can be tested w
 
 SEE_ALL = {"Legal Admin", "System Manager"}
 SCOPED = {"Legal Matter": "name", "Court Case": "matter", "Legal Hearing": "matter", "Legal Deadline": "matter",
-          "Legal Fee Agreement": "matter", "Legal Expense": "matter"}
+          "Legal Fee Agreement": "matter", "Legal Expense": "matter",
+          "Legal Case File": "matter", "Legal Case Document": "matter"}
 
 
 def _escape(value):
@@ -57,6 +58,8 @@ cond_legal_hearing = _make_conditions("Legal Hearing")
 cond_legal_deadline = _make_conditions("Legal Deadline")
 cond_legal_fee_agreement = _make_conditions("Legal Fee Agreement")
 cond_legal_expense = _make_conditions("Legal Expense")
+cond_legal_case_file = _make_conditions("Legal Case File")
+cond_legal_case_document = _make_conditions("Legal Case Document")
 
 
 def matter_allowed(matter, user, roles):
@@ -80,6 +83,9 @@ def matters_of(doc, get_value):
 	case = doc.get("court_case")
 	if case:
 		found.add(get_value("Court Case", case, "matter"))
+	case_file = doc.get("case_file")
+	if case_file:
+		found.add(get_value("Legal Case File", case_file, "matter"))
 	if doc.get("name") and not doc.get("__islocal"):
 		stored = get_value(doc.doctype, doc.name, "matter")
 		found.add(stored)

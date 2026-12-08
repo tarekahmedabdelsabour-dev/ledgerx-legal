@@ -1,4 +1,6 @@
 """Whitelisted methods and helpers for the rules engine."""
+import json
+
 import frappe
 from frappe import _
 
@@ -243,6 +245,53 @@ def export_matter(matter):
 	}
 	_write_log("Legal Matter", matter, "Exported")
 	return out
+
+
+@frappe.whitelist(methods=["POST"])
+def open_case_file(court_case):
+	"""Return the case file of a court case, creating it (numbered by the matter's practice area) if it does not exist yet."""
+	frappe.has_permission("Court Case", "read", court_case, throw=True)
+	existing = frappe.db.get_value("Legal Case File", {"court_case": court_case})
+	if existing:
+		return existing
+	frappe.has_permission("Legal Case File", "create", throw=True)
+	matter = frappe.db.get_value("Court Case", court_case, "matter")
+	area = frappe.db.get_value("Legal Matter", matter, "practice_area") or "Other"
+	doc = frappe.get_doc({"doctype": "Legal Case File", "court_case": court_case, "case_type": area})
+	doc.insert()
+	return doc.name
+
+
+@frappe.whitelist(methods=["POST"])
+def add_case_documents(case_file, file_urls, doc_type="Other"):
+	"""File many uploaded images/PDFs into a case file at once; each becomes a numbered document.
+
+	Only private files the user just uploaded and that belong to nothing else can be taken (nobody can file someone
+	else's attachment into a case). Numbers are handed out one at a time under the case file's row lock."""
+	from ledgerx_legal.utils.case_file import MAX_BATCH, clean_urls, file_is_takeable
+
+	if isinstance(file_urls, str):
+		file_urls = json.loads(file_urls)
+	urls = clean_urls(file_urls)
+	if not urls:
+		frappe.throw(_("No files were sent"))
+	if len(urls) > MAX_BATCH:
+		frappe.throw(_("Send at most {0} files at a time").format(MAX_BATCH))
+	frappe.has_permission("Legal Case File", "write", case_file, throw=True)
+	frappe.has_permission("Legal Case Document", "create", throw=True)
+	frappe.db.get_value("Legal Case File", case_file, "name", for_update=True)
+	added = 0
+	for url in urls:
+		row = frappe.db.get_value("File", {"file_url": url}, ["name", "file_name", "owner", "attached_to_doctype", "is_private"], as_dict=True)
+		if not row or not file_is_takeable(row, frappe.session.user):
+			frappe.throw(_("The file {0} cannot be added to a case file").format(frappe.bold(url)))
+		doc = frappe.get_doc({"doctype": "Legal Case Document", "case_file": case_file, "title": row.file_name or url.rsplit("/", 1)[-1],
+		                      "doc_type": doc_type, "file": url})
+		doc.insert()
+		frappe.db.set_value("File", row.name, {"attached_to_doctype": "Legal Case Document", "attached_to_name": doc.name,
+		                                       "attached_to_field": "file"}, update_modified=False)
+		added += 1
+	return {"added": added}
 
 
 SENDABLE = {"Legal Hearing", "Legal Deadline"}
