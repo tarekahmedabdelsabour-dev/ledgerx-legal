@@ -24,6 +24,8 @@ Balance,الرصيد
 Bank Account (optional),الحساب البنكي (اختياري)
 Billable,قابل للفوترة
 Billed Fees,الأتعاب المفوترة
+CRM Deal,صفقة (CRM)
+CRM Lead,عميل محتمل (CRM)
 Calendar,التقويم
 Case,الدعوى
 Case File,ملف القضية
@@ -60,7 +62,9 @@ Counting,الحساب
 Country,الدولة
 Court,المحكمة
 Court Case,دعوى قضائية
+Create,إنشاء
 Create a {0} that is not a group first,أنشئ {0} غير مجموعة أولاً
+Create from CRM,إنشاء من CRM
 Created automatically for clients so invoices and payments go through accounting.,يُنشأ تلقائياً للموكلين لتمر الفواتير والمدفوعات عبر المحاسبة.
 Created for this client under Client Trust Funds. Client money never mixes with the firm's.,يُنشأ لهذا الموكل تحت أمانات العملاء. أموال الموكل لا تختلط بأموال المكتب.
 Criminal,جنائي
@@ -86,6 +90,7 @@ Done,تم
 Draft,مسودة
 Due Date,تاريخ الاستحقاق
 Email,البريد الإلكتروني
+Employee,الموظف
 Ended,منتهٍ
 Entered by hand (for example the electronic invoice number). LedgerX does not connect to the tax authority here.,يُسجَّل يدوياً (مثل رقم الفاتورة الإلكترونية). لا يوجد اتصال هنا بمصلحة الضرائب.
 Entered by hand. LedgerX does not connect to Najiz.,يُسجَّل يدوياً. لا يوجد اتصال بين LedgerX وناجز.
@@ -101,6 +106,8 @@ File,الملف
 "Fill in the WhatsApp phone number ID, access token and template name in Legal Settings",أدخل معرّف رقم واتساب والمفتاح واسم القالب في إعدادات المحاماة
 First instance,أول درجة
 Fixed,مقطوعة
+"Found automatically from the user, so HR and time sheets match the team.",يُحدد تلقائياً من المستخدم لتتطابق الموارد البشرية وسجلات الوقت مع الفريق.
+"Frappe CRM is not installed, or this is not a CRM lead or deal",Frappe CRM غير مثبت، أو هذا ليس عميلاً محتملاً أو صفقة
 Friday,الجمعة
 From,من
 Group By,تجميع حسب
@@ -151,12 +158,14 @@ Legal Matter Team,فريق القضية
 Legal Party,طرف
 Legal Practice,المحاماة
 Legal Recess,عطلة قضائية
+Legal Related Record,سجل مرتبط
 Legal Services,خدمات قانونية
 Legal Settings,إعدادات المحاماة
 Legal Source and Notes,المصدر القانوني وملاحظات
 Legal Trust Account,حساب أمانات موكل
 Legal Trust Transaction,حركة أمانات
 Level,الدرجة
+"Link anything from another LedgerX module to this matter: a property, a vehicle, a contract, an invoice.",اربط أي سجل من مديول آخر في LedgerX بهذه القضية: عقار أو سيارة أو عقد أو فاتورة.
 Margin,الهامش
 Mark as Missed,تأشير كفائت
 Mark as Reviewed,تأشير كمُراجَعة
@@ -178,6 +187,7 @@ Next Hearing Date,تاريخ الجلسة القادمة
 No files were sent,لم يتم إرسال ملفات
 No working day found: check the weekend and holiday settings,لا يوجد يوم عمل: راجع إعدادات العطلة الأسبوعية والإجازات
 Not reviewed,لم تُراجع
+Note,ملاحظة
 Notes,ملاحظات
 Nothing to invoice for matter {0},لا يوجد ما يُفوتر في القضية {0}
 Number in File,الرقم داخل الملف
@@ -188,6 +198,7 @@ On hold,معلقة
 Only a proposed deadline can be recalculated,لا يمكن إعادة حساب إلا الميعاد المقترح
 "Only these users, the creator and Legal Admin can open this matter.",هؤلاء المستخدمون ومنشئ القضية ومدير القانونية فقط يستطيعون فتحها.
 Open,مفتوحة
+Open chat room,فتح غرفة الدردشة
 Opened,فُتح
 Opened On,تاريخ الفتح
 Opponent,خصم
@@ -206,11 +217,14 @@ Power of attorney,توكيل
 Practice Area,مجال القضية
 Proposed,مقترح
 "RULE NOT REVIEWED - DRAFT DATE, DO NOT RELY ON IT",القاعدة لم تُراجع - تاريخ مسودة، لا تعتمد عليه
+Raven is not installed,Raven غير مثبت
 Real Estate,عقاري
 Reason,السبب
 Receipt,الإيصال
 Recess row {0}: the end is before the start,صف العطلة {0}: النهاية قبل البداية
+Record,السجل
 Related,ذو صلة
+Related Records,سجلات مرتبطة
 Remind Clients the Day Before a Hearing,تذكير الموكل قبل الجلسة بيوم
 Reminder: hearing in case {0} on {1},تذكير: جلسة في الدعوى {0} بتاريخ {1}
 Reminder: legal deadline in case {0} due on {1},تذكير: ميعاد قانوني في الدعوى {0} يستحق بتاريخ {1}
@@ -245,6 +259,7 @@ Team,الفريق
 Template Language,لغة القالب
 Terms,الشروط
 Territory,المنطقة
+The CRM record has no name to create a client from,سجل CRM بلا اسم لإنشاء موكل منه
 The amount must be above zero,يجب أن يكون المبلغ أكبر من صفر
 The article or law this period comes from. A lawyer must confirm it before the rule is used.,المادة أو القانون الذي يستند إليه هذا الميعاد. يجب أن يؤكده محامٍ قبل استخدام القاعدة.
 The bank account that holds this client's money. Leave empty to use the company's default bank or cash account.,الحساب البنكي الذي يحتفظ بأموال هذا الموكل. اتركه فارغاً لاستخدام حساب الشركة البنكي أو النقدي الافتراضي.
@@ -290,6 +305,7 @@ Trust deposit,إيداع أمانة
 Trust transfer to fees,تحويل أمانة للأتعاب
 Trust withdrawal,سحب أمانة
 Tuesday,الثلاثاء
+Type,النوع
 Unit,الوحدة
 Upload documents,رفع مستندات
 Used when a matter does not name another jurisdiction. Only one can be the default.,يُستخدم عندما لا تحدد القضية اختصاصاً آخر. يمكن أن يكون اختصاص واحد فقط هو الافتراضي.
@@ -321,3 +337,5 @@ years,سنوات
 {0} documents added,تمت إضافة {0} مستند
 {0} is listed twice in the team,{0} مكرر في الفريق
 {0} is not a Client. Change the party type first or choose another client.,{0} ليس موكلاً. غيّر نوع الطرف أولاً أو اختر موكلاً آخر.
+{0} records cannot be linked to a matter,لا يمكن ربط سجلات {0} بقضية
+{0} {1} does not exist,{0} {1} غير موجود

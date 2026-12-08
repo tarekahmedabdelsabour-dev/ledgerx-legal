@@ -1,11 +1,12 @@
 {
  "actions": [],
- "creation": "2026-12-08 06:35:22.661790",
+ "creation": "2026-12-08 06:59:21.143426",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "user",
-  "team_role"
+  "team_role",
+  "employee"
  ],
  "fields": [
   {
@@ -23,10 +24,19 @@
    "in_list_view": 1,
    "default": "Member",
    "options": "Lead\nMember"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1,
+   "in_list_view": 1,
+   "description": "Found automatically from the user, so HR and time sheets match the team."
   }
  ],
  "links": [],
- "modified": "2026-12-08 06:35:22.661790",
+ "modified": "2026-12-08 06:59:21.143426",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Matter Team",

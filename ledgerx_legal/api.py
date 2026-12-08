@@ -294,6 +294,52 @@ def add_case_documents(case_file, file_urls, doc_type="Other"):
 	return {"added": added}
 
 
+@frappe.whitelist(methods=["POST"])
+def create_matter_from_crm(doctype, name):
+	"""Turn a CRM lead or deal into a client (Legal Party) and a new matter in one step; reuses the client if it already exists."""
+	from ledgerx_legal.utils.links import party_from_crm
+
+	if doctype not in ("CRM Lead", "CRM Deal") or "crm" not in frappe.get_installed_apps():
+		frappe.throw(_("Frappe CRM is not installed, or this is not a CRM lead or deal"))
+	frappe.has_permission(doctype, "read", name, throw=True)
+	frappe.has_permission("Legal Matter", "create", throw=True)
+	frappe.has_permission("Legal Party", "create", throw=True)
+	field = "crm_lead" if doctype == "CRM Lead" else "crm_deal"
+	row = frappe.db.get_value(doctype, name, ["lead_name", "first_name", "last_name", "organization", "organization_name", "mobile_no", "phone", "email"], as_dict=True) \
+		if doctype == "CRM Deal" else frappe.db.get_value(doctype, name, ["lead_name", "first_name", "last_name", "organization", "mobile_no", "phone", "email"], as_dict=True)
+	data = party_from_crm(row or {})
+	if not data:
+		frappe.throw(_("The CRM record has no name to create a client from"))
+	party = frappe.db.get_value("Legal Party", {field: name})
+	if not party:
+		party = frappe.get_doc({"doctype": "Legal Party", "party_type": "Client", field: name, **data}).insert().name
+	matter = frappe.get_doc({"doctype": "Legal Matter", "title": data["party_name"], "client": party}).insert()
+	return matter.name
+
+
+@frappe.whitelist(methods=["POST"])
+def open_matter_chat(matter):
+	"""Open (creating once) a private Raven chat room for the matter and put the team in it."""
+	from ledgerx_legal.utils.links import raven_channel_name
+
+	if "raven" not in frappe.get_installed_apps():
+		frappe.throw(_("Raven is not installed"))
+	frappe.has_permission("Legal Matter", "read", matter, throw=True)
+	channel = frappe.db.get_value("Raven Channel", {"linked_doctype": "Legal Matter", "linked_document": matter})
+	team = [r.user for r in frappe.get_doc("Legal Matter", matter).team]
+	if not channel:
+		workspace = frappe.db.get_value("Raven Workspace", {}, "name") if frappe.db.exists("DocType", "Raven Workspace") else None
+		ch = frappe.get_doc({"doctype": "Raven Channel", "channel_name": raven_channel_name(matter), "type": "Private",
+		                     "channel_description": frappe.db.get_value("Legal Matter", matter, "title"),
+		                     "linked_doctype": "Legal Matter", "linked_document": matter, "workspace": workspace})
+		ch.insert(ignore_permissions=True)
+		channel = ch.name
+	for user in team:
+		if not frappe.db.exists("Raven Channel Member", {"channel_id": channel, "user_id": user}):
+			frappe.get_doc({"doctype": "Raven Channel Member", "channel_id": channel, "user_id": user}).insert(ignore_permissions=True)
+	return {"channel": channel, "workspace": frappe.db.get_value("Raven Channel", channel, "workspace")}
+
+
 SENDABLE = {"Legal Hearing", "Legal Deadline"}
 
 

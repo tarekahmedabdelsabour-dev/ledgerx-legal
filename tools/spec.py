@@ -123,6 +123,17 @@ DOCTYPES.append(dict(
 	fields=[
 		F("user", "Link", "User", options="User", reqd=1, in_list_view=1),
 		F("team_role", "Select", "Role", in_list_view=1, default="Member", options="Lead\nMember"),
+		F("employee", "Link", "Employee", options="Employee", read_only=1, in_list_view=1,
+			description="Found automatically from the user, so HR and time sheets match the team."),
+	],
+))
+
+DOCTYPES.append(dict(
+	name="Legal Related Record", istable=True,
+	fields=[
+		F("link_doctype", "Link", "Document Type", options="DocType", reqd=1, in_list_view=1),
+		F("link_name", "Dynamic Link", "Record", options="link_doctype", reqd=1, in_list_view=1),
+		F("note", "Data", "Note", in_list_view=1),
 	],
 ))
 
@@ -142,6 +153,9 @@ DOCTYPES.append(dict(
 		S("Team"),
 		F("team", "Table", "Team", options="Legal Matter Team",
 			description="Only these users, the creator and Legal Admin can open this matter."),
+		S("Related Records"),
+		F("related_records", "Table", "Related Records", options="Legal Related Record",
+			description="Link anything from another LedgerX module to this matter: a property, a vehicle, a contract, an invoice."),
 		S("Description"),
 		F("description", "Text Editor", "Description"),
 	],

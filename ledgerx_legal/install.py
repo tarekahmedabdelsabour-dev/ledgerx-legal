@@ -34,10 +34,20 @@ CUSTOM_FIELDS = {
 }
 
 
+def crm_fields():
+	"""Legal Party remembers which CRM lead/deal it came from, only when Frappe CRM is installed."""
+	if not (frappe.db.exists("DocType", "CRM Lead") and frappe.db.exists("DocType", "CRM Deal")):
+		return {}
+	return {"Legal Party": [
+		dict(fieldname="crm_lead", fieldtype="Link", options="CRM Lead", label="CRM Lead", insert_after="customer", read_only=1, no_copy=1),
+		dict(fieldname="crm_deal", fieldtype="Link", options="CRM Deal", label="CRM Deal", insert_after="crm_lead", read_only=1, no_copy=1),
+	]}
+
+
 def ensure_custom_fields():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
-	create_custom_fields(CUSTOM_FIELDS, update=True)
+	create_custom_fields({**CUSTOM_FIELDS, **crm_fields()}, update=True)
 
 
 def seed_egypt():

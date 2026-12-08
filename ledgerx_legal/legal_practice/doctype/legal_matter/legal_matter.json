@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-08 06:35:22.661790",
+ "creation": "2026-12-08 06:59:21.143426",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -15,6 +15,8 @@
   "section_break_2",
   "team",
   "section_break_3",
+  "related_records",
+  "section_break_4",
   "description"
  ],
  "fields": [
@@ -89,6 +91,18 @@
   {
    "fieldname": "section_break_3",
    "fieldtype": "Section Break",
+   "label": "Related Records"
+  },
+  {
+   "fieldname": "related_records",
+   "fieldtype": "Table",
+   "label": "Related Records",
+   "options": "Legal Related Record",
+   "description": "Link anything from another LedgerX module to this matter: a property, a vehicle, a contract, an invoice."
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
    "label": "Description"
   },
   {
@@ -98,7 +112,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-08 06:35:22.661790",
+ "modified": "2026-12-08 06:59:21.143426",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Matter",

@@ -201,3 +201,13 @@ AR.update({
 	"No files were sent": "لم يتم إرسال ملفات", "Send at most {0} files at a time": "أرسل {0} ملف كحد أقصى في المرة الواحدة",
 	"The file {0} cannot be added to a case file": "لا يمكن إضافة الملف {0} إلى ملف قضية",
 })
+AR.update({
+	"Legal Related Record": "سجل مرتبط", "Related Records": "سجلات مرتبطة", "Document Type": "نوع المستند", "Record": "السجل", "Note": "ملاحظة",
+	"Link anything from another LedgerX module to this matter: a property, a vehicle, a contract, an invoice.":
+		"اربط أي سجل من مديول آخر في LedgerX بهذه القضية: عقار أو سيارة أو عقد أو فاتورة.",
+	"Employee": "الموظف", "Found automatically from the user, so HR and time sheets match the team.": "يُحدد تلقائياً من المستخدم لتتطابق الموارد البشرية وسجلات الوقت مع الفريق.",
+	"CRM Lead": "عميل محتمل (CRM)", "CRM Deal": "صفقة (CRM)", "Create from CRM": "إنشاء من CRM", "Type": "النوع", "Create": "إنشاء", "Open chat room": "فتح غرفة الدردشة",
+	"{0} records cannot be linked to a matter": "لا يمكن ربط سجلات {0} بقضية", "{0} {1} does not exist": "{0} {1} غير موجود",
+	"Frappe CRM is not installed, or this is not a CRM lead or deal": "Frappe CRM غير مثبت، أو هذا ليس عميلاً محتملاً أو صفقة",
+	"The CRM record has no name to create a client from": "سجل CRM بلا اسم لإنشاء موكل منه", "Raven is not installed": "Raven غير مثبت",
+})
