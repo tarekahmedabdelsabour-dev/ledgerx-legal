@@ -2,7 +2,7 @@
 
 ## التركيب
 1. خد نسخة احتياطية: `bench --site mysite.localhost backup`
-2. `bench get-app <رابط المستودع> ledgerx-legal`
+2. `bench get-app <رابط المستودع>` (يجب أن يكون اسم المجلد داخل apps هو `ledgerx_legal`)
 3. `bench --site mysite.localhost install-app ledgerx_legal`
 4. `bench --site mysite.localhost migrate`
 5. (اختياري) بيانات تجريبية: `bench --site mysite.localhost execute ledgerx_legal.install.load_demo`

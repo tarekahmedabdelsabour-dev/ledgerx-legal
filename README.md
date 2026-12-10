@@ -33,7 +33,7 @@ check yet (phase 2), no invoice button for fixed/retainer/success-fee agreements
 
 ## Install
 ```
-bench get-app <repo-url> ledgerx-legal
+bench get-app <repo-url>   # the folder under apps/ must be named ledgerx_legal
 bench --site SITE install-app ledgerx_legal
 bench --site SITE migrate
 bench --site SITE execute ledgerx_legal.install.load_demo   # optional demo data
