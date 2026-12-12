@@ -372,3 +372,5 @@ DOCTYPES.append(dict(
 			description="Sends one message the day before each hearing, only to clients who agreed to receive WhatsApp messages. Off by default."),
 	],
 ))
+
+EXTRA_STRINGS += ['Legal Matters On Hold', 'Legal Matters Opened per Month', 'Legal Matters by Practice Area', 'Legal Matters by Status', 'Legal Missed Deadlines', 'Legal Open Matters', 'Legal Proposed Deadlines']

@@ -2,10 +2,11 @@
 Run from the repo root: python3 tools/gen_desk.py"""
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(ROOT, "ledgerx_legal")
-STAMP = "2026-12-12 05:00:00.000000"
+STAMP = "2026-12-12 07:00:00.000000"
 APP, MODULE, TITLE = "ledgerx_legal", "Legal Practice", "Legal Practice"
 
 # (label, link_to, link_type, icon, report_ref_doctype)
@@ -29,6 +30,13 @@ ITEMS = [
 ]
 
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dash  # noqa: E402
+
+CARDS = [('Legal Open Matters', 'Legal Matter', [('status', '=', 'Open')]), ('Legal Matters On Hold', 'Legal Matter', [('status', '=', 'On hold')]), ('Legal Proposed Deadlines', 'Legal Deadline', [('status', '=', 'Proposed')]), ('Legal Missed Deadlines', 'Legal Deadline', [('status', '=', 'Missed')])]
+CHARTS = [{'name': 'Legal Matters by Practice Area', 'doctype': 'Legal Matter', 'kind': 'group', 'by': 'practice_area', 'type': 'Donut'}, {'name': 'Legal Matters by Status', 'doctype': 'Legal Matter', 'kind': 'group', 'by': 'status', 'type': 'Pie'}, {'name': 'Legal Matters Opened per Month', 'doctype': 'Legal Matter', 'kind': 'Count', 'date': 'opened_on', 'timespan': 'Last Year', 'interval': 'Monthly', 'type': 'Bar', 'col': 12}]
+
+
 def dump(path, data):
 	os.makedirs(os.path.dirname(path), exist_ok=True)
 	with open(path, "w", encoding="utf-8") as fh:
@@ -49,13 +57,15 @@ def shortcuts():
 
 
 content = [{"id": "lp_header", "type": "header", "data": {"text": '<span class="h4"><b>Legal Practice</b></span>', "col": 12}}]
+dash_blocks, nc_rows, ch_rows = dash.build(os.path.join(PKG, "legal_practice"), MODULE, STAMP, "lp", CARDS, CHARTS)
+content.extend(dash_blocks)
 for i, (label, *_rest) in enumerate(ITEMS):
 	content.append({"id": f"lp_sc_{i}", "type": "shortcut", "data": {"shortcut_name": label, "col": 3}})
 
 dump(os.path.join(PKG, "legal_practice", "workspace", "legal_practice", "legal_practice.json"), {
-	"charts": [], "content": json.dumps(content), "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
+	"charts": ch_rows, "content": json.dumps(content), "creation": STAMP, "custom_blocks": [], "docstatus": 0, "doctype": "Workspace",
 	"for_user": "", "hide_custom": 1, "icon": "scale", "idx": 1, "is_hidden": 0, "label": TITLE, "title": TITLE, "type": "Workspace", "standard": 1, "links": [],
-	"modified": STAMP, "modified_by": "Administrator", "module": MODULE, "name": TITLE, "number_cards": [],
+	"modified": STAMP, "modified_by": "Administrator", "module": MODULE, "name": TITLE, "number_cards": nc_rows,
 	"owner": "Administrator", "parent_page": "", "public": 1, "quick_lists": [], "roles": [], "sequence_id": 30.0,
 	"shortcuts": shortcuts(),
 })

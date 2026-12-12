@@ -1,6 +1,6 @@
 {
  "actions": [],
- "creation": "2026-12-08 06:59:21.143426",
+ "creation": "2026-12-12 06:20:16.765535",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -77,7 +77,7 @@
   }
  ],
  "links": [],
- "modified": "2026-12-08 06:59:21.143426",
+ "modified": "2026-12-12 06:20:16.765535",
  "modified_by": "Administrator",
  "module": "Legal Practice",
  "name": "Legal Trust Account",

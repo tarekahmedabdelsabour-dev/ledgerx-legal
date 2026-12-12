@@ -212,3 +212,5 @@ AR.update({
 	"The CRM record has no name to create a client from": "سجل CRM بلا اسم لإنشاء موكل منه", "Raven is not installed": "Raven غير مثبت",
 })
 AR.update({"Home": "الرئيسية"})
+
+AR.update({'Legal Open Matters': 'القضايا المفتوحة', 'Legal Matters On Hold': 'قضايا معلّقة', 'Legal Proposed Deadlines': 'مواعيد قانونية مقترحة', 'Legal Missed Deadlines': 'مواعيد قانونية فائتة', 'Legal Matters by Practice Area': 'القضايا حسب التخصص', 'Legal Matters by Status': 'القضايا حسب الحالة', 'Legal Matters Opened per Month': 'القضايا المفتوحة شهرياً'})
