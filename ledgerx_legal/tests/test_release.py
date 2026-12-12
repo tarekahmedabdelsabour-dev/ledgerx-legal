@@ -79,8 +79,15 @@ def test_export_requires_read_permission():
 
 
 def test_version_bumped():
-	assert 'version__ = "0.4.0"' in _src("__init__.py")
+	assert 'version__ = "0.4.1"' in _src("__init__.py")
 
 
 def test_export_is_post_because_it_writes_the_access_log():
 	assert "POST" in ast.unparse(_fn("export_matter").decorator_list[0])
+
+
+def test_every_workspace_has_the_fields_frappe_16_needs_to_show_its_home_page():
+	for path in glob.glob(os.path.join(PKG, "**", "workspace", "*", "*.json"), recursive=True):
+		d = json.load(open(path, encoding="utf-8"))
+		assert d.get("title") == d.get("label") == d.get("name"), path
+		assert d.get("type") == "Workspace" and d.get("standard") == 1, path
